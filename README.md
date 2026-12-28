@@ -33,6 +33,8 @@ Não uses o Arduino IDE, porque não encontra a pasta `config/`.
 
 As duas configurações partem do exemplo oficial do Marlin para a BQ Hephestos, com cama aquecida, drivers TMC2209 e EEPROM ligada. Com a EEPROM, passos/mm, PID e acelerações gravam-se com `M500`, sem recompilar.
 
+**Estado:** a configuração da RAMPS já compilou sem erros. A da SKR ainda não foi compilada. Nenhuma foi testada numa máquina.
+
 ### Confirmar antes de ligar a máquina
 
 Os restantes valores são os da Hephestos e não foram medidos nestas máquinas.
