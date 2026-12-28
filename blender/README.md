@@ -10,7 +10,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eixo_y.blend`, `eixo_z.blend` | Eixos Y e Z |
 | `ecra_e_caixa.blend` | Ecrã, conversor e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3. A cor das peças impressas muda-se aqui. |
-| `eletronica/` | RAMPS, SKR e as duas fontes |
+| `eletronica/` | RAMPS, SKR, a fonte de 12 V e duas de 24 V para comparar |
 | `extrusor/` | Interior do extrusor Bondtech |
 
 Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros.
