@@ -10,3 +10,8 @@ Cada placa tem o seu ficheiro `.blend`, para se ligar na montagem com File > Lin
 | `fichas_kicad.npz`: mini USB e borne de 2 polos | [KiCad Libraries](https://gitlab.com/kicad/libraries/kicad-packages3D) | CC BY-SA 4.0, com a exceção do KiCad |
 
 `placas.npz` guarda os triângulos que os ficheiros `.blend` usam como ponto de partida.
+
+## Referências
+
+- Fonte Mean Well LPV-60-24 (24 V, 2,5 A, 60 W): medidas e furos da [ficha técnica da Mean Well](https://www.meanwell.com/Upload/PDF/LPV-60/LPV-60-SPEC.PDF), caixa 976A.
+- `texturas/lpv-60-24_etiqueta.png`: etiqueta tirada da foto do produto na [Mauser, ref. 035-0426](https://mauser.pt/035-0426/mean-well-lpv-60-24-fonte-de-alimentacao-24vdc-2-5a-60w-ip67).
