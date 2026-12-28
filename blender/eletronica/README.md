@@ -15,3 +15,4 @@ Cada placa tem o seu ficheiro `.blend`, para se ligar na montagem com File > Lin
 
 - Fonte Mean Well LPV-60-24 (24 V, 2,5 A, 60 W): medidas e furos da [ficha técnica da Mean Well](https://www.meanwell.com/Upload/PDF/LPV-60/LPV-60-SPEC.PDF), caixa 976A.
 - `texturas/lpv-60-24_etiqueta.png`: etiqueta tirada da foto do produto na [Mauser, ref. 035-0426](https://mauser.pt/035-0426/mean-well-lpv-60-24-fonte-de-alimentacao-24vdc-2-5a-60w-ip67).
+- Fonte Lemlux ST60-24VC (24 V, 2,5 A, 60 W): medidas exteriores, foto e textos (`texturas/lemlux_st60_textos.png`) da página da [Mauser, ref. 306-7416](https://mauser.pt/306-7416/lemlux-st60-24vc-fonte-de-alimentacao-para-leds-24vdc-2-5a-60w-ip20). Furos medidos na foto.
