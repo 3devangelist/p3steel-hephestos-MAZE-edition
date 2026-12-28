@@ -1,6 +1,8 @@
-# Licenças das peças do `P3STEEL.blend`
+# Licenças das peças do modelo
 
-O ficheiro junta peças de vários projetos. **Cada peça mantém a licença do seu autor** e não há uma licença única para o ficheiro. Levantamento feito a 28 de dezembro de 2026, a partir dos nomes e das malhas no ficheiro, das ligações guardadas no texto `Links` dentro dele e das páginas de origem.
+O modelo junta peças de vários projetos. **Cada peça mantém a licença do seu autor** e não há uma licença única para o conjunto. Levantamento feito a 28 de dezembro de 2026, a partir dos nomes e das malhas, das ligações guardadas no texto `Anexo` (antes `Links`) e das páginas de origem.
+
+As tabelas usam os nomes do ficheiro antigo, `P3STEEL.blend`. A correspondência com os nomes atuais está no fim, e o nome antigo também está guardado em cada objeto, na propriedade `nome_original`.
 
 As páginas do Thingiverse não indicam a versão das licenças Creative Commons, por isso aqui também não se indica.
 
@@ -26,6 +28,18 @@ Pelo nome exato do ficheiro publicado, pela comparação da malha ou pela ligaç
 
 O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingiverse.com/thing:525851), de Psych0o, CC BY-SA. Não foi encontrada no ficheiro uma peça com esse nome.
 
+## Acrescentado em dezembro de 2026
+
+| Peças | Origem | Licença |
+|---|---|---|
+| `P3Steel - Esquadro diagonal direito` e `esquerdo` | Desenho de corte da P3Steel V2.0 de irobri, em [jbabio/P3Steel](https://github.com/jbabio/P3Steel) | A da P3Steel (ver notas) |
+| `NEMA 17 42BYGHW811 - X`, `Y`, `Z` e `NEMA 17 Bondtech 25 mm - Extrusor` | Motor da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos), simplificado. O do extrusor foi encurtado para 25 mm | CC BY-SA 4.0 |
+| Interior do extrusor (`extrusor/bondtech_interior.blend`) | [BondtechAB/Bondtech_Prusa_i3](https://github.com/BondtechAB/Bondtech_Prusa_i3), espelhado | GPL 3.0 |
+| Placas (`eletronica/ramps_1.4.blend` e `skr_e3_dip.blend`) | Ver [`eletronica/README.md`](eletronica/README.md) | Uma por peça, nesse ficheiro |
+| `fonte_anet_a8_12v.blend` | Desenho próprio. Medidas da caixa do [NopSCADlib](https://github.com/nophead/NopSCADlib), posições dos furos do modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467) | Por escolher |
+| `fonte_meanwell_lpv60_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well | Referências em [`eletronica/README.md`](eletronica/README.md) |
+| Parafusos, porcas, anilhas, insertos, varões T8, porcas T8, rolamentos e guias | Feitos neste projeto, em Geometry Nodes | Por escolher |
+
 ## Por identificar
 
 Sem origem confirmada, não se pode assumir que haja autorização para as reutilizar.
@@ -37,8 +51,26 @@ Sem origem confirmada, não se pode assumir que haja autorização para as reuti
 
 ## O que isto implica
 
-- **Uso comercial:** o ficheiro completo não pode ser usado comercialmente, porque inclui peças com licenças não comerciais (NC).
+- **Uso comercial:** o conjunto não pode ser usado comercialmente, porque inclui peças com licenças não comerciais (NC).
 - **Conflito entre licenças:** a GPL não aceita a restrição "não comercial" das licenças NC. Se o conjunto for considerado uma só obra derivada, não há uma licença que cumpra as duas. Uma forma de reduzir o problema é guardar as peças GPL e as peças NC em ficheiros separados.
 - **P3Steel:** as duas páginas indicam licenças diferentes. A do RepRap defende ainda que a P3Steel, por derivar da Prusa i3 (GPL 3.0), devia continuar em GPL. A questão não está resolvida entre os autores.
+
+## Nomes atuais
+
+| Nome atual | Nome antigo |
+|---|---|
+| `BMG - Caixa frontal (rh_front 1-4 BSP)` | `rh_front_quarter_inch_bsp_fitting` |
+| `BMG - Caixa traseira (rh_back)` | `rh_back` |
+| `DissEd - Carro X` | `X_Carriege_DissEd_S` |
+| `DissEd - Corpo do extrusor` | `Extruder_Body_DissEd_S` |
+| `DissEd - Suporte da ventoinha` | `Fan_Holdert_DissEd_S` |
+| `DissEd - Tampa do extrusor` | `Extruder_Cover_DissEd_S` |
+| `Hotend - Conjunto` | `Hotend` |
+| `Prusa - Conduta da ventoinha` | `Fan_Shroud_Prusa` |
+| `Prusa - Traseira do carro X` | `x-carriage-back` |
+| `Ventoinha 40x40x20 do hotend` | `fan` |
+| `Suporte da polia Y direita` e `esquerda` | `PRINCIPAL_curve_.003` e `.004` |
+| `Suporte LM8UU Y` (três) | `PRINCIPAL_curve_.020` e `.021` |
+| `SKR E3-DIP V1.1` | `path46` |
 
 Este levantamento não é um parecer jurídico.

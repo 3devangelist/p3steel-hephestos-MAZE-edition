@@ -6,7 +6,7 @@ Impressora 3D P3Steel, com a Prusa i3 Hephestos da BQ como ponto de partida.
 
 | Pasta | Conteúdo |
 |---|---|
-| `blender/` | `P3STEEL.blend`, a versão de 14 de julho de 2024. É aqui que se fazem as alterações ao desenho. |
+| `blender/` | O modelo da máquina, dividido em módulos. Abre-se `P3Steel_montagem.blend`; a lista está em [`blender/README.md`](blender/README.md). |
 | `hephestos/` | Ficheiros originais da BQ (STL, STEP, FreeCAD, OpenSCAD), só com a licença acrescentada, para servirem de referência. |
 | `config/` | A configuração do Marlin, com uma pasta por impressora: `ramps/` e `skr/`. A impressora escolhe-se em `impressora.h`. |
 | `firmware/` | Marlin 2.1.3 completo. Lê a configuração da pasta `config/`. |

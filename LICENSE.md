@@ -12,4 +12,4 @@ Cada pasta segue a licença do projeto em que se baseia. Não há uma licença �
 ## Notas
 
 - **`hephestos/`:** a BQ publica o conjunto em CC BY-SA 4.0. Alguns ficheiros `.scad` indicam GPL no cabeçalho. Nesses, conta também o que está escrito no próprio ficheiro.
-- **`blender/`:** o `P3STEEL.blend` junta peças GPL, peças Creative Commons não comerciais e peças de origem ainda por identificar. A lista, os autores e o conflito entre estas licenças estão em [`blender/LICENCAS.md`](blender/LICENCAS.md).
+- **`blender/`:** o modelo junta peças GPL, peças Creative Commons não comerciais e peças de origem ainda por identificar. A lista, os autores e o conflito entre estas licenças estão em [`blender/LICENCAS.md`](blender/LICENCAS.md).
