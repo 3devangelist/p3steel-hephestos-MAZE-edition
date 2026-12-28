@@ -1,4 +1,4 @@
-# P3Steel Hephestos
+# P3Steel Hephestos Maze Edition
 
 Impressora 3D P3Steel, com a Prusa i3 Hephestos da BQ como ponto de partida.
 
