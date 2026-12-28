@@ -39,6 +39,8 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `fonte_anet_a8_12v.blend` | Desenho próprio. Medidas da caixa do [NopSCADlib](https://github.com/nophead/NopSCADlib), posições dos furos do modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467) | Por escolher |
 | `fonte_meanwell_lpv60_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `fonte_lemlux_st60_24v.blend` | Desenho próprio, pelas medidas e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
+| `fonte_meanwell_lrs350_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well e fotos da fonte | Referências em [`eletronica/README.md`](eletronica/README.md) |
+| `mks_gen_v1.4.blend` | Ficheiros da [Makerbase](https://github.com/makerbase-mks/MKS-GEN) e modelos do KiCad | Makerbase: não indicada. KiCad: CC BY-SA 4.0, com a exceção do KiCad |
 | Parafusos, porcas, anilhas, insertos, varões T8, porcas T8, rolamentos e guias | Feitos neste projeto, em Geometry Nodes | Por escolher |
 
 ## Por identificar
