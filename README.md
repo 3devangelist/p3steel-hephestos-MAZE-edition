@@ -54,7 +54,7 @@ Os restantes valores são os da Hephestos e não foram medidos nestas máquinas.
 
 Cada pasta mantém a licença do projeto em que se baseia. O resumo está em [`LICENSE.md`](LICENSE.md).
 
-- `hephestos/`: [bq/prusa-i3-hephestos](https://github.com/bq/prusa-i3-hephestos), commit `e98ca89`, CC BY-SA 4.0. Os autores estão em [`hephestos/README.md`](hephestos/README.md).
+- `hephestos/`: [bq/prusa-i3-hephestos](https://github.com/bq/prusa-i3-hephestos), commit `e98ca89`, CC BY-SA 4.0, com alguns `.scad` em GPL. Os autores estão em [`hephestos/README.md`](hephestos/README.md).
 - `firmware/`: [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin), versão 2.1.3, GPL 3.0. Alteração: `Marlin/Configuration.h` e `Marlin/Configuration_adv.h` apontam para `config/`.
 - `config/`: [MarlinFirmware/Configurations](https://github.com/MarlinFirmware/Configurations), `release-2.1.3`, exemplo `BQ/Hephestos`, GPL 3.0. Alterações: EEPROM, cama aquecida, drivers TMC2209 e, na SKR, a placa, as portas série e o ecrã.
-- `blender/`: baseado na [P3Steel](https://reprap.org/wiki/P3Steel) de Irobri, CC BY-NC-SA 4.0, sem uso comercial.
+- `blender/`: baseado na [P3Steel](https://www.thingiverse.com/thing:157303) de irobri, com peças de outros projetos. Cada peça tem a sua licença, em [`blender/LICENCAS.md`](blender/LICENCAS.md). O conjunto não permite uso comercial.

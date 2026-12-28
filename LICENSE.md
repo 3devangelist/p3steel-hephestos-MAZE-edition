@@ -7,10 +7,9 @@ Cada pasta segue a licença do projeto em que se baseia. Não há uma licença �
 | `hephestos/` | [Prusa i3 Hephestos](https://github.com/bq/prusa-i3-hephestos), da BQ | [CC BY-SA 4.0](hephestos/LICENSE) |
 | `firmware/` | [Marlin 2.1.3](https://github.com/MarlinFirmware/Marlin) | [GPL 3.0](firmware/LICENSE) |
 | `config/` | [Marlin Configurations](https://github.com/MarlinFirmware/Configurations) | [GPL 3.0](config/LICENSE) |
-| `blender/` | [P3Steel](https://reprap.org/wiki/P3Steel), de Irobri | [CC BY-NC-SA 4.0](blender/LICENSE) |
+| `blender/` | [P3Steel](https://www.thingiverse.com/thing:157303), de irobri, e peças de outros autores | [Uma licença por peça](blender/LICENCAS.md), **sem uso comercial** no conjunto |
 
-## Notas sobre a pasta `blender/`
+## Notas
 
-- A página da P3Steel no RepRap indica CC BY-NC-SA, sem dizer a versão. Aqui usa-se a 4.0. Esta licença não permite uso comercial.
-- A P3Steel deriva da Prusa i3 de Josef Prusa, através do redesenho de Twelvepro. A mesma página diz que a Prusa i3 original é GPL 3.0 e contesta que se possa passar um derivado para CC BY-NC-SA. A questão não está resolvida entre os autores.
-- O ficheiro inclui também peças e modelos de outros autores, como o extrusor e a eletrónica. Esses mantêm as licenças de origem, que ainda não foram identificadas uma a uma.
+- **`hephestos/`:** a BQ publica o conjunto em CC BY-SA 4.0. Alguns ficheiros `.scad` indicam GPL no cabeçalho. Nesses, conta também o que está escrito no próprio ficheiro.
+- **`blender/`:** o `P3STEEL.blend` junta peças GPL, peças Creative Commons não comerciais e peças de origem ainda por identificar. A lista, os autores e o conflito entre estas licenças estão em [`blender/LICENCAS.md`](blender/LICENCAS.md).
