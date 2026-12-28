@@ -43,7 +43,7 @@ Os restantes valores são os da Hephestos e não foram medidos nestas máquinas.
 |---|---|---|
 | Drivers | `TMC2209_STANDALONE` | Drivers só encaixados, sem UART. A corrente regula-se no potenciómetro. |
 | Micropassos | 1/16 | Os passos/mm contam com 1/16. No TMC2209 sem UART isso pede MS1 e MS2 ligados. Sem jumpers fica em 1/8. |
-| `DEFAULT_AXIS_STEPS_PER_UNIT` | `80, 80, 4000, 100.47` | O Z a 4000 é para varão M5 com passo de 0,8 mm. O extrusor tem de ser calibrado. |
+| `DEFAULT_AXIS_STEPS_PER_UNIT` | `80, 80, 400, 100.47` | O Z a 400 é para varão trapezoidal T8 com avanço de 8 mm por volta. Se o teu avançar 2 mm por volta, o valor é 1600. O extrusor tem de ser calibrado. |
 | `INVERT_X_DIR`, `INVERT_Y_DIR`, `INVERT_Z_DIR`, `INVERT_E0_DIR` | os da Hephestos | Os TMC2209 costumam rodar ao contrário dos A4988. Testa cada eixo com a mão no botão de desligar. |
 | `TEMP_SENSOR_0` e `TEMP_SENSOR_BED` | `1` | Tipo de termístor do hotend e da cama. |
 | PID do hotend | o da Hephestos | Faz `M303 E0 S200 C8` e grava com `M500`. |
