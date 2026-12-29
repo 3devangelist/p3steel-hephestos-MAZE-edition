@@ -14,7 +14,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `correias.blend` | Correias GT2 do X e do Y, polias dos motores e rolos tensores, para a posição atual do carro e da mesa |
 | `fins_de_curso.blend` | Fins de curso com a placa vermelha RepRap. O do X vai num clipe entre os varões; o do Y vai atrás, à direita, entre o motor e o varão |
 | `klicky_sonda.blend`, `doca_klicky.blend` | Sonda do Z que se encaixa por ímanes no extrusor, e a doca dela. Proposta, na coleção `DOCA DA SONDA (proposta)` |
-| `fim_de_curso_z.blend` | Fim de curso do Z, no topo do lado esquerdo, com a placa vermelha RepRap. Está na mesma coleção da doca |
+| `fim_de_curso_z.blend` | Fim de curso do Z, no topo do lado esquerdo, com a placa vermelha RepRap e a ficha para trás. Está na mesma coleção da doca |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
@@ -35,7 +35,7 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unid
 - **Tampa dos 230 V:** falta imprimir e testar. Confirmar na fonte da Anet a posição e a rosca do furo M3, e as ligações da tomada com o multímetro, com a ficha fora da tomada.
 - **Correia do Y paralela:** falta imprimir e testar o suporte do rolo e o tensor com a ponte à frente. Os suportes metálicos do rolo estão escondidos em `eixo_y.blend`.
 - **Fins de curso do X, do Y e do Z:** as medidas da placa vermelha vêm do modelo da Hephestos; confirmar na placa real, incluindo a altura a que a alavanca dispara, antes de imprimir os suportes.
-- **Doca da sonda:** é uma proposta, por imprimir e testar. A sonda só sobe e desce, em dois tubos de PTFE 4x2 presos com M2x16: apanha-se por cima e larga-se com a cabeça a deslizar 5 mm para a esquerda. Na montagem a cabeça, o eixo X e a mesa estão na posição de acoplar. A doca usa dois M3x10 no motor Z direito, no lugar de dois M3x8.
+- **Doca da sonda:** é uma proposta, por imprimir e testar. A sonda só sobe e desce, em dois tubos de PTFE 4x2 presos com M2x12: apanha-se por cima e larga-se com a cabeça a deslizar 5 mm para a esquerda. Na montagem a cabeça, o eixo X e a mesa estão na posição de acoplar. A doca usa dois M3x10 no motor Z direito, no lugar de dois M3x8.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
 ## Origem e licenças
