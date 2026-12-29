@@ -1,0 +1,9 @@
+# Cópias automáticas do Blender
+*.blend[0-9]*
+
+# Windows e Google Drive
+desktop.ini
+Thumbs.db
+
+# Cópias de segurança locais
+/copias_de_seguranca/
