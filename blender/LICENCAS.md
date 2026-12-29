@@ -50,7 +50,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Área real do bico` e `Contorno do vidro`, em `cama_mk2b.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
-| Parafusos, porcas, anilhas, insertos, varões T8, porcas T8, rolamentos e guias | Feitos neste projeto, em Geometry Nodes. O parafuso 3x12 para plástico segue o [Bossard ecosyn plast BN 2043](https://www.bossard.com/us-en/eshop/direct-assembly-screws-for-plastics/ecosyn-plast/p/2043/), referência por confirmar | Por escolher |
+| Parafusos, porcas, anilhas, insertos, varões T8, porcas T8, rolamentos e guias | Feitos neste projeto, em Geometry Nodes. O parafuso 3x12 para plástico segue o [Bossard ecosyn plast BN 2043](https://www.bossard.com/us-en/eshop/direct-assembly-screws-for-plastics/ecosyn-plast/p/2043/) | Por escolher |
 
 ## Por identificar
 
