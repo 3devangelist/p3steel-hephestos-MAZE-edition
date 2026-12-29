@@ -43,6 +43,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `fonte_lemlux_st60_24v.blend` | Desenho próprio, pelas medidas e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `fonte_meanwell_lrs350_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well e fotos da fonte | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `mks_gen_v1.4.blend` | Ficheiros da [Makerbase](https://github.com/makerbase-mks/MKS-GEN) e modelos do KiCad | Makerbase: não indicada. KiCad: CC BY-SA 4.0, com a exceção do KiCad |
+| `hdri/forest.exr` (luz da montagem) | [Ninomaru Teien](https://polyhaven.com/a/ninomaru_teien), de Greg Zaal, Poly Haven, na versão que vem com o Blender | CC0 |
 | `cama_mk2b.blend` | Placa lida de `MK2B.PcbDoc`, em [asensar/OpenElectronics](https://github.com/asensar/OpenElectronics/tree/master/PCBHeatedBedMK2B), desenho de Josef Prusa e Reprapdiscount conforme a serigrafia. Vidro, molas e fixação são desenho próprio | GPL 2.0 (a placa) |
 | `mosfet_cama.blend` | Desenho próprio, pela foto e medidas da placa do projeto | Por escolher |
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |

@@ -12,6 +12,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `ecra_e_caixa.blend` | Ecrã, conversor e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
+| `hdri/` | Imagem de ambiente que ilumina a montagem |
 | `extrusor/` | Interior do extrusor Bondtech |
 
 Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unidade = 1 mm); vista 3D com clipping de 100 a 1 000 000 mm.
