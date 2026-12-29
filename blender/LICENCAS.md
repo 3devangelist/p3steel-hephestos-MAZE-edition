@@ -53,7 +53,9 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `tomada_iec_c14_011-3635.blend` | Desenho próprio, pelo desenho cotado e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `Suporte impresso do rolo Y`, em `eixo_y.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `fins_de_curso.blend`: clipe e suportes | Feitos neste projeto, em Geometry Nodes | Por escolher |
-| `fins_de_curso.blend`: placa vermelha | Medidas do modelo da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
+| Placa vermelha, em `fins_de_curso.blend` e `doca_klicky.blend` | Medidas do modelo da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
+| `klicky_sonda.blend` e `doca_klicky.blend` | Desenho próprio, com a ideia do [Klicky Probe](https://github.com/jlas1/Klicky-Probe), de jlas1 | Por escolher |
+| Microinterruptor, em `klicky_sonda.blend` | `microswitch-ESS05-EGE.step`, da [FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library), sem a alavanca | CC BY 3.0 |
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Área real do bico` e `Contorno do vidro`, em `cama_mk2b.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
