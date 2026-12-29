@@ -13,6 +13,8 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
 | `extrusor/` | Interior do extrusor Bondtech |
 
+Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros.
+
 ## Materiais das peças impressas
 
 `PEÇAS IMPRESSAS` é para as peças a imprimir em PET. `SLS PRETO` fica só nas caixas BMG e na alavanca da Bondtech.
@@ -23,7 +25,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 - **Suporte da fonte:** aproximar o desenho do suporte original.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
-Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros.
+## Origem e licenças
 
 O `P3STEEL.blend` de 14 de julho de 2024, de onde isto partiu, está no [histórico](https://github.com/3devangelist/p3steel-hephestos-MAZE-edition/tree/c612b9b/blender).
 

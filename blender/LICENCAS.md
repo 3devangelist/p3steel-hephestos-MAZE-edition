@@ -34,7 +34,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 |---|---|---|
 | `P3Steel - Esquadro diagonal direito` e `esquerdo` | Desenho de corte da P3Steel V2.0 de irobri, em [jbabio/P3Steel](https://github.com/jbabio/P3Steel) | A da P3Steel (ver notas) |
 | `NEMA 17 42BYGHW811 - X`, `Y`, `Z` e `NEMA 17 Bondtech 25 mm - Extrusor` | Motor da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos), simplificado. O do extrusor foi encurtado para 25 mm | CC BY-SA 4.0 |
-| `BQ Hephestos - Turbina 50x50x15` | Peça `Extruder-Blower-50x50` da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
+| `BQ Hephestos - Turbina 50x50x15` (e `scripts/turbina.stl`) | Peça `Extruder-Blower-50x50` da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
 | Interior do extrusor (`extrusor/bondtech_interior.blend`) | [BondtechAB/Bondtech_Prusa_i3](https://github.com/BondtechAB/Bondtech_Prusa_i3), espelhado | GPL 3.0 |
 | Placas (`eletronica/ramps_1.4.blend` e `skr_e3_dip.blend`) | Ver [`eletronica/README.md`](eletronica/README.md) | Uma por peça, nesse ficheiro |
 | `fonte_anet_a8_12v.blend` | Desenho próprio. Medidas da caixa do [NopSCADlib](https://github.com/nophead/NopSCADlib), posições dos furos do modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467) | Por escolher |

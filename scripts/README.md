@@ -1,0 +1,12 @@
+# Scripts do Blender
+
+Usados uma vez no `blender/eixo_x_extrusor.blend`. O resultado já está gravado nesse ficheiro, por isso não é preciso voltar a corrê-los. Cada um para sem gravar se o trabalho já estiver feito.
+
+| Ficheiro | O que faz |
+|---|---|
+| `corrigir_materiais.py` | Põe o material `PEÇAS IMPRESSAS` no corpo e na tampa do extrusor, no `x_end_motor` e no `x_end_idler` |
+| `colocar_turbina.py` | Junta a turbina ao extrusor e mede as colisões |
+| `virar_turbina.py` | Vira a turbina com a hélice para baixo e centra a saída na conduta |
+| `turbina.stl` | `Extruder-Blower-50x50` da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos), CC BY-SA 4.0 |
+
+Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
