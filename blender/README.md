@@ -10,6 +10,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eixo_y.blend`, `eixo_z.blend` | Eixos Y e Z |
 | `cama_mk2b.blend` | Cama aquecida MK2B (vermelha, 214 x 214 mm), vidro, parafusos e molas |
 | `caixa_mks.blend` | Caixa impressa para a MKS Gen V1.4 e o MOSFET da cama, com tampa, duas ventoinhas e apertos à chapa |
+| `correias.blend` | Correias GT2 do X e do Y, polias dos motores e rolos tensores, para a posição atual do carro e da mesa |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
