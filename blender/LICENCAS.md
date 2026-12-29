@@ -14,7 +14,7 @@ Pelo nome exato do ficheiro publicado, pela comparação da malha ou pela ligaç
 |---|---|---|---|
 | Chapas do chassis (`PRINCIPAL_*`, `frente_*`) | [P3Steel](https://www.thingiverse.com/thing:157303), com o DXF da [página do RepRap](https://reprap.org/wiki/P3Steel). Versão exata por identificar | irobri, a partir da Prusa i3 redesenhada por twelvepro | CC BY-NC no Thingiverse, CC BY-NC-SA na página do RepRap (ver notas) |
 | `P3Steel_Rod_Clamp` | [P3Steel Y Smooth Rod Clamp](https://www.thingiverse.com/thing:1089909) | Jayuk | CC BY |
-| `Y-axis_belt_tensioner_v1_0` | [P3steel 2.x Y-axis belt tensioner](https://www.thingiverse.com/thing:1031592) | toolson | CC BY-NC |
+| `Y-axis_belt_tensioner_v1_0` | [P3steel 2.x Y-axis belt tensioner](https://www.thingiverse.com/thing:1031592) | toolson. Alterada aqui em Geometry Nodes (insertos, reforços e posição) | CC BY-NC |
 | `cable_guide_back_a`, `cable_guide_back_b`, `extruder_body`, `extruder_cover`, `extruder_idler`, `filament_sensor_cover`, `filament_sensor_lever`, `hotend_collet_clip`, `nozzle_fan_duct`, `ptfe_cutter_50mm_60deg`, `x_carriage_back`, `x_end_idler`, `x_end_idler_tensioner`, `x_end_motor` | [BearExxa](https://www.thingiverse.com/thing:4362586) 1.0.0 ([GitHub](https://github.com/gregsaun/bear_extruder_and_x_axis)). As peças `x_end_*` têm cortes feitos neste projeto | Grégoire Saunier | GPL 3.0 ([texto](../firmware/LICENSE)) |
 | Peças com `DissEd` no nome | [thing:3510052](https://www.thingiverse.com/thing:3510052). `Extruder_Body_DissEd_S` foi alterada neste projeto | drodfro | CC BY-NC-SA |
 
