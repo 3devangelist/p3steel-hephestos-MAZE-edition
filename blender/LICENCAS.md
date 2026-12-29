@@ -51,6 +51,9 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `caixa_mks.blend` | Feito neste projeto, em Geometry Nodes. As medidas da saída dos cabos seguem o `Einsy-base.scad` da Prusa MK3 (GPL 3.0), sem usar a malha nem o código. A letra da versão é a DejaVu Sans Bold, incluída no ficheiro ([licença livre própria](https://dejavu-fonts.github.io/License.html)) | Por escolher |
 | `tampa_230v.blend` | Feito neste projeto. O furo do parafuso na fonte da Anet segue o modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467), sem usar a malha | Por escolher |
 | `tomada_iec_c14_011-3635.blend` | Desenho próprio, pelo desenho cotado e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
+| `Suporte impresso do rolo Y`, em `eixo_y.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
+| `fins_de_curso.blend`: clipe e suportes | Feitos neste projeto, em Geometry Nodes | Por escolher |
+| `fins_de_curso.blend`: placa vermelha | Medidas do modelo da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Área real do bico` e `Contorno do vidro`, em `cama_mk2b.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
