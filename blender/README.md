@@ -27,7 +27,7 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unid
 
 - **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
 - **Suporte da fonte LRS-350-24:** há duas versões em `estrutura.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
-- **Caixa da MKS, versão 1.0:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
+- **Caixa da MKS, versão 1.1:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
 ## Origem e licenças
