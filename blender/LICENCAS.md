@@ -46,7 +46,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `hdri/forest.exr` (luz da montagem) | [Ninomaru Teien](https://polyhaven.com/a/ninomaru_teien), de Greg Zaal, Poly Haven, na versão que vem com o Blender | CC0 |
 | `cama_mk2b.blend` | Placa lida de `MK2B.PcbDoc`, em [asensar/OpenElectronics](https://github.com/asensar/OpenElectronics/tree/master/PCBHeatedBedMK2B), desenho de Josef Prusa e Reprapdiscount conforme a serigrafia. Vidro, molas e fixação são desenho próprio | GPL 2.0 (a placa) |
 | `mosfet_cama.blend` | Desenho próprio, pela foto e medidas da placa do projeto | Por escolher |
-| `caixa_mks.blend` | Feito neste projeto, em Geometry Nodes. As medidas da saída dos cabos seguem o `Einsy-base.scad` da Prusa MK3 (GPL 3.0), sem usar a malha nem o código | Por escolher |
+| `caixa_mks.blend` | Feito neste projeto, em Geometry Nodes. As medidas da saída dos cabos seguem o `Einsy-base.scad` da Prusa MK3 (GPL 3.0), sem usar a malha nem o código. A letra da versão é a DejaVu Sans Bold, incluída no ficheiro ([licença livre própria](https://dejavu-fonts.github.io/License.html)) | Por escolher |
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Área real do bico` e `Contorno do vidro`, em `cama_mk2b.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
