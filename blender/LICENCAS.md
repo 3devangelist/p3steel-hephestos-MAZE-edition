@@ -26,7 +26,7 @@ Pelo nome exato do ficheiro publicado, pela comparação da malha ou pela ligaç
 | `Fan_Shroud_Prusa` | [thing:3510052](https://www.thingiverse.com/thing:3510052), de drodfro, ou Prusa Research | CC BY-NC-SA ou GPL 2.0 |
 | `TFT35 E3 V3.0 Model`, `path46` (placa SKR E3-DIP) | BIGTREETECH, importados dos ficheiros do fabricante | Não encontrada |
 
-O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingiverse.com/thing:525851), de Psych0o, CC BY-SA. Não foi encontrada no ficheiro uma peça com esse nome.
+O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingiverse.com/thing:525851), de Psych0o, CC BY-SA. Corresponde provavelmente ao `Espaçador do motor Y`, em `eixo_y.blend` (objeto `Plane` no ficheiro original); por confirmar.
 
 ## Acrescentado em dezembro de 2026
 
