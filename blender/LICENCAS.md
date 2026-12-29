@@ -26,7 +26,7 @@ Pelo nome exato do ficheiro publicado, pela comparação da malha ou pela ligaç
 | `Fan_Shroud_Prusa` | [thing:3510052](https://www.thingiverse.com/thing:3510052), de drodfro, ou Prusa Research | CC BY-NC-SA ou GPL 2.0 |
 | `TFT35 E3 V3.0 Model`, `path46` (placa SKR E3-DIP) | BIGTREETECH, importados dos ficheiros do fabricante | Não encontrada |
 
-O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingiverse.com/thing:525851), de Psych0o, CC BY-SA. Corresponde provavelmente ao `Espaçador do motor Y`, em `eixo_y.blend` (objeto `Plane` no ficheiro original); por confirmar.
+O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingiverse.com/thing:525851), de Psych0o, CC BY-SA. Corresponde provavelmente ao `Espaçador do motor Y - antigo`, em `eixo_y.blend` (objeto `Plane` no ficheiro original), que está escondido e já não é usado; por confirmar. O `Espaçador do motor Y` em uso é desenho próprio.
 
 ## Acrescentado em dezembro de 2026
 
@@ -45,6 +45,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `mks_gen_v1.4.blend` | Ficheiros da [Makerbase](https://github.com/makerbase-mks/MKS-GEN) e modelos do KiCad | Makerbase: não indicada. KiCad: CC BY-SA 4.0, com a exceção do KiCad |
 | `cama_mk2b.blend` | Placa lida de `MK2B.PcbDoc`, em [asensar/OpenElectronics](https://github.com/asensar/OpenElectronics/tree/master/PCBHeatedBedMK2B), desenho de Josef Prusa e Reprapdiscount conforme a serigrafia. Vidro, molas e fixação são desenho próprio | GPL 2.0 (a placa) |
 | `mosfet_cama.blend` | Desenho próprio, pela foto e medidas da placa do projeto | Por escolher |
+| `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
 | Parafusos, porcas, anilhas, insertos, varões T8, porcas T8, rolamentos e guias | Feitos neste projeto, em Geometry Nodes | Por escolher |
 
