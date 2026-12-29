@@ -59,7 +59,7 @@ Sem origem confirmada, não se pode assumir que haja autorização para as reuti
 - `Suporte plástico LM8UU Y` (era `Igus_Clamprepaired`), em `eixo_y.blend`: feita por Ricardo, base por confirmar. Alterada aqui em Geometry Nodes (insertos em vez das porcas, filetes). É parecida com suportes de rolamentos igus para a P3Steel publicados no Thingiverse, mas nenhum dos ficheiros vistos tem o nome antigo.
 - `rh_back` e `rh_front_quarter_inch_bsp_fitting`
 - `P3STEEL-Frame_Fonte` e `frame_fonte_fusos`. Alteradas aqui em Geometry Nodes (furos, escareado, aba e largura da moldura)
-- `Hotend*`, `fan` e `pOWER_BUK_lm2596 dcdc`
+- `Hotend*` e `fan`
 
 ## O que isto implica
 
