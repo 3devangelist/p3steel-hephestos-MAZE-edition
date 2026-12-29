@@ -13,7 +13,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
 | `extrusor/` | Interior do extrusor Bondtech |
 
-Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros.
+Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unidade = 1 mm); vista 3D com clipping de 100 a 1 000 000 mm.
 
 ## Materiais das peças impressas
 
@@ -21,8 +21,8 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros.
 
 ## Por resolver
 
-- **Turbina de camada (BQ Hephestos, 50x50x15):** toca na ventoinha do hotend (94 mm³), na tampa do extrusor (70 mm³) e na conduta da Prusa (172 mm³). A saída tem 29 mm para uma boca de cerca de 20 mm, o furo fica a 10,7 mm do furo do suporte DissEd e falta o parafuso. Uma 5015 com saída de 20 mm ajusta-se melhor à boca, mas está por testar.
-- **Suporte da fonte:** aproximar o desenho do suporte original.
+- **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
+- **Suporte da fonte LRS-350-24:** há duas versões em `estrutura.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
 ## Origem e licenças
