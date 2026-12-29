@@ -37,7 +37,7 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `BQ Hephestos - Turbina 50x50x15` (e `scripts/turbina.stl`) | Peça `Extruder-Blower-50x50` da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos) | CC BY-SA 4.0 |
 | Interior do extrusor (`extrusor/bondtech_interior.blend`) | [BondtechAB/Bondtech_Prusa_i3](https://github.com/BondtechAB/Bondtech_Prusa_i3), espelhado | GPL 3.0 |
 | Placas (`eletronica/ramps_1.4.blend` e `skr_e3_dip.blend`) | Ver [`eletronica/README.md`](eletronica/README.md) | Uma por peça, nesse ficheiro |
-| `fonte_anet_a8_12v.blend` | Desenho próprio. Medidas da caixa do [NopSCADlib](https://github.com/nophead/NopSCADlib), posições dos furos do modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467) | Por escolher |
+| `fonte_anet_a8_12v.blend` | Desenho próprio. Medidas da caixa do [NopSCADlib](https://github.com/nophead/NopSCADlib), medidas das chapas e dos furos do modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467), sem incluir a malha dele | Por escolher |
 | `fonte_meanwell_lpv60_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `fonte_lemlux_st60_24v.blend` | Desenho próprio, pelas medidas e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `fonte_meanwell_lrs350_24v.blend` | Desenho próprio, pela ficha técnica da Mean Well e fotos da fonte | Referências em [`eletronica/README.md`](eletronica/README.md) |
