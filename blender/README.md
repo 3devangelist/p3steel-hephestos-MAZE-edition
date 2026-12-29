@@ -10,10 +10,11 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eixo_y.blend`, `eixo_z.blend` | Eixos Y e Z |
 | `cama_mk2b.blend` | Cama aquecida MK2B (vermelha, 214 x 214 mm), vidro, parafusos e molas |
 | `caixa_mks.blend` | Caixa impressa para a MKS Gen V1.4 e o MOSFET da cama, com tampa, duas ventoinhas e apertos à chapa |
+| `tampa_230v.blend` | Tampa impressa dos bornes de 230 V, com a tomada, o interruptor e o fusível. Uma versão para a fonte da Anet A8 e outra para a LRS-350-24 |
 | `correias.blend` | Correias GT2 do X e do Y, polias dos motores e rolos tensores, para a posição atual do carro e da mesa |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
-| `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
+| `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
 | `hdri/` | Imagem de ambiente que ilumina a montagem |
 | `extrusor/` | Interior do extrusor Bondtech |
 
@@ -28,6 +29,7 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unid
 - **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
 - **Suporte da fonte LRS-350-24:** há duas versões em `estrutura.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
 - **Caixa da MKS, versão 1.1:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
+- **Tampa dos 230 V:** falta imprimir e testar. Confirmar na fonte da Anet a posição e a rosca do furo M3, e as ligações da tomada com o multímetro, com a ficha fora da tomada.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
 ## Origem e licenças

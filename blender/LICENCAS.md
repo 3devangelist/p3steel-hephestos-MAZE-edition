@@ -49,6 +49,8 @@ O texto `Links` refere também o [P3Steel Y Motor Spacer](https://www.thingivers
 | `cama_mk2b.blend` | Placa lida de `MK2B.PcbDoc`, em [asensar/OpenElectronics](https://github.com/asensar/OpenElectronics/tree/master/PCBHeatedBedMK2B), desenho de Josef Prusa e Reprapdiscount conforme a serigrafia. Vidro, molas e fixação são desenho próprio | GPL 2.0 (a placa) |
 | `mosfet_cama.blend` | Desenho próprio, pela foto e medidas da placa do projeto | Por escolher |
 | `caixa_mks.blend` | Feito neste projeto, em Geometry Nodes. As medidas da saída dos cabos seguem o `Einsy-base.scad` da Prusa MK3 (GPL 3.0), sem usar a malha nem o código. A letra da versão é a DejaVu Sans Bold, incluída no ficheiro ([licença livre própria](https://dejavu-fonts.github.io/License.html)) | Por escolher |
+| `tampa_230v.blend` | Feito neste projeto. O furo do parafuso na fonte da Anet segue o modelo [50467 do MyMiniFactory](https://www.myminifactory.com/object/50467), sem usar a malha | Por escolher |
+| `tomada_iec_c14_011-3635.blend` | Desenho próprio, pelo desenho cotado e fotos da Mauser | Referências em [`eletronica/README.md`](eletronica/README.md) |
 | `Espaçador do motor Y` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Área real do bico` e `Contorno do vidro`, em `cama_mk2b.blend` | Feito neste projeto, em Geometry Nodes | Por escolher |
 | `Suporte da fonte LRS-350` e `Calço do rasgo` | Feitos neste projeto, em Geometry Nodes | Por escolher |
