@@ -9,6 +9,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `eixo_x_extrusor.blend` | Todo o eixo X, porcas T8, rolamentos do Z e extrusor. O carro X à vista é o da Bear; o anterior (DissEd e Prusa) está escondido, como opção. |
 | `eixo_y.blend`, `eixo_z.blend` | Eixos Y e Z |
 | `cama_mk2b.blend` | Cama aquecida MK2B (vermelha, 214 x 214 mm), vidro, parafusos e molas |
+| `caixa_mks.blend` | Caixa impressa para a MKS Gen V1.4 e o MOSFET da cama, com tampa, duas ventoinhas e apertos à chapa |
 | `ecra_e_caixa.blend` | Ecrã, conversor e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4) e fontes. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
@@ -25,6 +26,7 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unid
 
 - **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
 - **Suporte da fonte LRS-350-24:** há duas versões em `estrutura.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
+- **Caixa da MKS:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
 - **SKR E3-DIP V1.1:** confirmar o modelo na própria placa.
 
 ## Origem e licenças
