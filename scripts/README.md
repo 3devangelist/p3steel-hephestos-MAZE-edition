@@ -14,3 +14,7 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 ## Animação do home
 
 `animar_home.py` corre com a `P3Steel_montagem.blend` aberta, no separador Scripting. Anima o home completo, com a sonda a ser apanhada e largada. Para tirar a animação, põe `TIRAR = True` numa linha antes de `TIRAR = globals()...` e corre outra vez: tudo volta à posição de acoplar.
+
+## Filetes nos furos Bossard
+
+`filetes_bossard.py` põe um filete de 1 mm na boca de cada furo de 2 mm onde um Bossard rosca no plástico. Já foi corrido: cada peça tem o modificador `Filetes Bossard`, com a posição dos furos nas entradas. Se um furo mudar de sítio, muda também a entrada dele. Para refazer tudo: `python scripts/filetes_bossard.py blender`.

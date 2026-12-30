@@ -27,6 +27,8 @@ Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unid
 
 `PEÇAS IMPRESSAS` é para as peças a imprimir em PET. `SLS PRETO` fica só nas caixas BMG e na alavanca da Bondtech.
 
+Cada furo de 2 mm onde um parafuso Bossard rosca no plástico leva um filete de 1 mm na entrada (grupo `Filete de entrada Bossard`, em `biblioteca.blend`).
+
 ## Por resolver
 
 - **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
