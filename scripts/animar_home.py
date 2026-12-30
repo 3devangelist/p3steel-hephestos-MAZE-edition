@@ -8,9 +8,9 @@ s = bpy.context.scene; ob = bpy.data.objects
 BX, BZ, MY = 111.6, -2.0, 107.5             # posição de acoplar, igual à do por_na_montagem.py
 DESCE = 2.45                                 # quanto a sonda desce quando fica pousada na doca
 TOPO = 206.85                                # bico acima do vidro quando dispara o fim de curso do Z
-SX, SY, SZ = 13.73, 6.83, 9.0                # switch da sonda em relação ao bico: direita, trás, baixo
+SX, SY, SZ = 16.03, 3.48, 10.7               # switch da sonda em relação ao bico: direita, trás, baixo
 XH, YH = -111.0, 108.0                       # onde disparam os fins de curso do X e do Y
-XC, YC = .29 - SX, -7.4                      # bico e mesa com o switch por cima do centro do vidro
+XC, YC = .29 - SX, -10.75                      # bico e mesa com o switch por cima do centro do vidro
 # (segundos, bico X, bico acima do vidro, mesa Y, marca, sonda): None fica igual
 PASSOS = [
  (.0, 20, 45, 20, 'Início', 'doca'), (.6, None, None, None, None, 'doca'),
