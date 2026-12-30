@@ -14,7 +14,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `correias.blend` | Correias GT2 do X e do Y, polias dos motores e rolos tensores, para a posição atual do carro e da mesa |
 | `fins_de_curso.blend` | Fins de curso com a placa vermelha RepRap. O do X vai num clipe entre os varões; o do Y vai atrás, à direita, entre o motor e o varão |
 | `klicky_sonda.blend`, `doca_klicky.blend` | Sonda do Z que se encaixa por ímanes no extrusor, e a doca dela. Proposta, na coleção `DOCA DA SONDA (proposta)` |
-| `fim_de_curso_z.blend` | Fim de curso do Z, no topo do lado esquerdo, com a placa vermelha RepRap e a ficha para trás. Está na mesma coleção da doca |
+| `fim_de_curso_z.blend` | Fim de curso do Z, atrás da máquina, preso ao recorte de cima da chapa principal, do lado esquerdo; toca-lhe o motor do X. Está na mesma coleção da doca |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
