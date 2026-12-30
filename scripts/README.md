@@ -18,3 +18,7 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 ## Filetes nos furos Bossard
 
 `filetes_bossard.py` põe um filete de 1 mm na boca de cada furo de 2 mm onde um Bossard rosca no plástico. Já foi corrido: cada peça tem o modificador `Filetes Bossard`, com a posição dos furos nas entradas. Se um furo mudar de sítio, muda também a entrada dele. Para refazer tudo: `python scripts/filetes_bossard.py blender`.
+
+## Correia do Y
+
+`correia_y_mesa.py` fez a correia do Y que acompanha a mesa. Já foi corrido. Na montagem basta mover `EIXO Y - MESA (anda no Y)`: as pontas presas andam com a mesa e o rolo e a polia rodam.
