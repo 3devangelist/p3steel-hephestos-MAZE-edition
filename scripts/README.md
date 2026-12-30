@@ -10,3 +10,7 @@ Usados uma vez no `blender/eixo_x_extrusor.blend`. O resultado já está gravado
 | `turbina.stl` | `Extruder-Blower-50x50` da [Prusa i3 Hephestos da bq](https://github.com/bq/prusa-i3-hephestos), CC BY-SA 4.0 |
 
 Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
+
+## Animação do home
+
+`animar_home.py` corre com a `P3Steel_montagem.blend` aberta, no separador Scripting. Anima o home completo, com a sonda a ser apanhada e largada. Para tirar a animação, põe `TIRAR = True` numa linha antes de `TIRAR = globals()...` e corre outra vez: tudo volta à posição de acoplar.
