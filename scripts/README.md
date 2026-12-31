@@ -26,3 +26,9 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 ## Ventiladores, fusos e suportes das fontes
 
 Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventiladores.py` (furos de 2 mm e parafusos Bossard dos dois ventiladores), `tampa_rasgos.py` (passa-fios da tampa dos 230 V), `suportes_e_fusos.py` (fuso único na biblioteca e moldura da Anet a partir dos furos da fonte) e `separar_suportes.py` (suportes das fontes em ficheiros próprios).
+
+## Lista de peças
+
+`lista_pecas.py` é um add-on do Blender. Conta as peças e as ferragens visíveis na montagem, pelos nomes, e grava duas tabelas em CSV ao lado dela. Instala-se em Preferences > Add-ons > Install from Disk e aparece no separador `Peças` da vista 3D (tecla N).
+
+`biblioteca_ferragens.py` pôs na `biblioteca.blend` as ferragens que faltavam, com a designação no nome. Já foi corrido.
