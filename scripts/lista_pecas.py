@@ -14,6 +14,8 @@ Marcas (propriedades personalizadas, todas opcionais):
               num objeto: esse objeto é uma peça desse tipo.
               Valores: Imprimir, Chapa, Comprar, Ferragem, Ignorar.
               "Ignorar" num Empty da montagem deixa de fora tudo o que ele traz.
+  peca_conjunto  numa coleção com peca_tipo: nome do conjunto comprado de que ela
+              faz parte. Todas as que têm o mesmo nome contam juntas como UMA peça.
   peca_medida num objeto ou coleção: texto que substitui as medidas da caixa.
   peca_grupo  num Empty da montagem: nome do grupo (senão, o nome do Empty).
 Sem marcas decide-se pelo nome e pelo material.
@@ -24,7 +26,7 @@ Nomes: o que vier depois de " | " é o sítio e não conta para a tabela
 bl_info = {
     "name": "Lista de peças e ferragens",
     "author": "P3Steel Hephestos Maze Edition",
-    "version": (2, 1, 0),
+    "version": (2, 2, 0),
     "blender": (4, 2, 0),
     "location": "Vista 3D > N > Peças",
     "description": "Conta as peças visíveis por tipo e por grupo e exporta em CSV",
@@ -64,7 +66,7 @@ FICHEIROS_INTEIROS = {"bondtech_interior.blend": "Extrusor Bondtech BMG"}
 
 MEDIDA = re.compile(r"(?<![\w,.])(M?)(\d+(?:[.,]\d+)?)\s?[x×]\s?(\d+(?:[.,]\d+)?)", re.I)
 SITIO = re.compile(
-    r"(?:\s+[XYZ])?(?:\s+(?:esquerd[ao]|direit[ao]|frente|trás|baixo|cima|[+-]))*$")
+    r"(?:(?<!do)(?<!da)\s+[XYZ])?(?:\s+(?:esquerd[ao]|direit[ao]|frente|trás|baixo|cima|[+-]))*$")
 
 
 def sem_sitio(nome):
@@ -94,6 +96,14 @@ def ferragem(nome):
             peca = "Rolamento " + peca
         return peca[:1].upper() + peca[1:]
     return None
+
+
+def com_medida(peca, dim):
+    """"Mola de nivelamento" -> "Mola de nivelamento 7x10,4"."""
+    peca = re.sub(r"\s*\(polo .*?\)", "", peca)
+    if re.search(r"\d", peca) or not any(dim):
+        return peca
+    return f"{peca} {dim[0]:g}x{dim[-1]:g}".replace(".", ",")
 
 
 def nome_comprado(nome, dim):
@@ -142,7 +152,7 @@ def conjuntos():
         if ob.instance_type == 'COLLECTION' and ob.instance_collection:
             instanciadas.add(ob.instance_collection)
     for col in bpy.data.collections:
-        tipo, nome = marca(col), sem_sitio(col.name)
+        tipo, nome = marca(col), marca(col, "peca_conjunto") or sem_sitio(col.name)
         lib = col.library.filepath.replace("\\", "/") if col.library else ""
         if not tipo and col in instanciadas:
             if "/eletronica/" in lib:
@@ -183,7 +193,7 @@ def decidir(orig, malha, dim):
             if outra and (tipo or peca) and re.search(r"\d", outra):
                 peca = outra
         if peca or tipo:
-            return "Ferragem", peca or limpar(nome)
+            return "Ferragem", com_medida(peca or limpar(nome), dim)
     if not tipo and not re.match(COMPRAR, nome, re.I) and re.match(COMPRAR, orig.data.name, re.I):
         return "Comprar", sem_sitio(orig.data.name)
     if re.match("correia", nome, re.I) and tipo in ("", "Comprar"):
@@ -205,8 +215,8 @@ def aviso(tipo, peca, medidas, espelhadas):
     if tipo == "Ferragem":
         if len(medidas) > 1:
             notas.append("mesmo nome, medidas diferentes")
-        if not re.search(r"\d", peca):
-            notas.append("nome sem medida")
+        if re.match(r"mola\b", peca, re.I):
+            notas.append("comprimento já montada")
         m = MEDIDA.search(peca)
         if m and re.match(FERRAGENS[0], peca, re.I):
             d, comp = (float(m.group(i).replace(",", ".")) for i in (2, 3))
@@ -280,18 +290,28 @@ def contar(context):
 
     # 3. objetos -> peças
     mapa = conjuntos()
+    quantas = Counter(mapa[k[0]] for k in maior.values() if k[0] in mapa)
     soltas, juntas = {}, defaultdict(list)
     for k in maior.values():
         orig, _, dim, malha = info[k]
         junto = mapa.get(k[0])
         tipo, nome = junto[:2] if junto else decidir(orig, malha, dim)
+        if junto and tipo in ("Comprar", "Ferragem") and quantas[junto] == 1:
+            # rolamentos, ímanes e porcas são ferragens, mesmo marcados "Comprar"
+            peca = ferragem(nome)
+            if peca:
+                tipo, nome = "Ferragem", com_medida(peca, dim)
+            elif re.match("correia", nome, re.I):
+                nome = f"Correia GT2 6 mm x{comprimento_gt2(malha):.0f}"
+            elif tipo == "Comprar" and re.match(r"guia [xyz]\b", nome, re.I):
+                nome = nome_comprado(nome, dim)
         if tipo == "Ignorar":
             continue
         if junto or nome in {n for _, n in JUNTAR}:
             texto = junto[2] if junto else ""
-            if not texto and re.match("correia", nome, re.I):
-                texto = f"comprimento {comprimento_gt2(malha):.0f}"
-            juntas[tipo, nome].append((vistos[k], dim, texto))
+            if not texto and nome.startswith("Correia GT2"):
+                texto = "comprimento " + nome.split("x")[-1]
+            juntas[junto or (tipo, nome), tipo, nome].append((vistos[k], dim, texto))
             continue
         # ferragens e compras: o nome chega; o resto junta-se pela malha igual
         if tipo in ("Ferragem", "Comprar"):
@@ -310,17 +330,32 @@ def contar(context):
         p["medidas"].add(dim)
         p["n"].update(vistos[k])
     pecas = list(soltas.values())
-    for (tipo, nome), membros in juntas.items():
+    for (_, tipo, nome), membros in juntas.items():
         # cada peça tem todas as malhas: quantas há é o mínimo entre elas
         n = Counter()
-        for grupo in {g for c, *_ in membros for g, _ in c}:
+        if len(membros) == 1:
+            n.update(membros[0][0])
+            membros_grupos = []
+        else:
+            membros_grupos = membros
+        for grupo in {g for c, *_ in membros_grupos for g, _ in c}:
             totais = [sum(v for (g, _), v in c.items() if g == grupo) for c, *_ in membros]
             n[grupo, False] = min(t for t in totais if t)
         pecas.append({"tipo": tipo, "nomes": [nome], "n": n, "texto": membros[0][2],
                       "medidas": {membros[0][1]} if len(membros) == 1 else set()})
 
+    # a mesma compra ou ferragem por dois caminhos (instância e Geometry Nodes)
+    unicas = {}
+    for i, p in enumerate(pecas):
+        k = (p["tipo"], comum(p["nomes"])) if p["tipo"] in ("Comprar", "Ferragem") else i
+        if k in unicas:
+            unicas[k]["n"].update(p["n"])
+            unicas[k]["medidas"] |= p["medidas"]
+        else:
+            unicas[k] = p
+
     linhas = []
-    for p in pecas:
+    for p in unicas.values():
         nome = comum(p["nomes"])
         grupos = Counter()
         for (g, _), v in p["n"].items():
