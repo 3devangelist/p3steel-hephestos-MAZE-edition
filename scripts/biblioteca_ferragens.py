@@ -20,7 +20,7 @@ def metrico(n, **v):
     for q, w in v.items(): poe(o.modifiers[0], {'T': 'Tamanho', 'L': 'Comprimento (mm)', 'C': 'Tipo de cabeça'}[q], w)
     sitio(o)
 AB = 'Abaulada (ISO 7380)'
-metrico('Parafuso M3x35', L=35.); metrico('Parafuso M3x8 abaulado', L=8., C=AB); metrico('Parafuso M4x8 abaulado', T='M4', L=8., C=AB); D.objects['Parafuso M4x6 abaulado'].data.name = 'Parafuso M4x6 abaulado'
+metrico('Parafuso M3x35', L=35.); metrico('Parafuso M3x8 abaulado', L=8., C=AB); metrico('Parafuso M4x8 abaulado', T='M4', L=8., C=AB); x = D.objects['Parafuso M4x6 abaulado']; x.data = x.data.copy(); x.data.name = x.name
 if 'Anilha M4' not in D.objects: b = D.objects['Anilha M3']; o = b.copy(); o.data = b.data.copy(); o.name = o.data.name = 'Anilha M4'; col.objects.link(o); poe(o.modifiers[0], 'Tamanho', 'M4')
 sitio(D.objects['Anilha M4'])
 B = [('eixo_x_extrusor.blend', 'Inserto M3 comprido - Esticador X baixo', 'Inserto M3x5,7'), ('eixo_x_extrusor.blend', 'Inserto M3 Voron - Eixo do esticador X', 'Inserto M3x4 Voron'), ('eixo_x_extrusor.blend', 'Porca quadrada M3', 'Porca quadrada M3'), ('eixo_x_extrusor.blend', 'Parafuso de embeber M3x16 - Eixo do esticador X', 'Parafuso M3x16 embeber DIN 7991'),

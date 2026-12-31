@@ -27,6 +27,10 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 
 Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventiladores.py` (furos de 2 mm e parafusos Bossard dos dois ventiladores), `tampa_rasgos.py` (passa-fios da tampa dos 230 V), `suportes_e_fusos.py` (fuso único na biblioteca e moldura da Anet a partir dos furos da fonte) e `separar_suportes.py` (suportes das fontes em ficheiros próprios).
 
+## Pontas do X
+
+`acertar_pontas_x.py` fez o batente do rolamento e o anel de 6 mm da porca T8. Já foi corrido.
+
 ## Lista de peças
 
 `lista_pecas.py` é um add-on do Blender. Conta as peças e as ferragens visíveis na montagem, pelos nomes, e grava duas tabelas em CSV ao lado dela. Instala-se em Preferences > Add-ons > Install from Disk e aparece no separador `Peças` da vista 3D (tecla N).
