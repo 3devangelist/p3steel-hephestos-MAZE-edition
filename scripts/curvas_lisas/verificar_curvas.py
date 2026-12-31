@@ -40,6 +40,9 @@ def analisa(me,M=None):
         s,*_=np.linalg.lstsq(np.c_[2*k,np.ones(len(k))],(k**2).sum(1),rcond=None);r=np.sqrt(max(s[2]+s[0]**2+s[1]**2,0));er=np.abs(np.hypot(*(k-s[:2]).T)-r).max()
         if er>.06 or r>400:soltas+=len(l);exs+=[viv[i] for i in l];continue
         A=np.sort(np.degrees(np.arctan2(k[:,1]-s[1],k[:,0]-s[0]))%360);D=np.diff(np.r_[A,A[0]+360]);t=float(np.median([viv[i][1] for i in l]))
+        # num arco verdadeiro as cordas são iguais; perfis de chanfros e cones em anel não contam
+        K=k[np.argsort(np.degrees(np.arctan2(k[:,1]-s[1],k[:,0]-s[0]))%360)];K=np.roll(K,-(int(D.argmax())+1),0) if D.max()>1.7*t else K;h=np.linalg.norm(np.diff(K,axis=0),axis=1)
+        if len(k)<5 and h.max()>1.8*h.min():soltas+=len(l);exs+=[viv[i] for i in l];continue
         c=s[0]*u+s[1]*w+d*(P@d).mean()
         R.append(dict(raio=round(float(r),2),lados_volta=round(360/t),arestas=len(k),arco=round(float(360-D.max())) if D.max()>1.7*t else 360,eixo=[round(float(x),2) for x in d],centro=[round(float(x),1) for x in c]))
     b.free();R.sort(key=lambda x:-x['raio']);return R,soltas,[(round(e[1],1),e[3].round(1).tolist()) for e in exs[:6]]
