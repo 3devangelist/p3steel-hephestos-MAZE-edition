@@ -30,7 +30,7 @@ São três níveis, como num CAD:
 2. Os ficheiros da tabela acima são as submontagens. Só juntam peças e ferragens.
 3. `P3Steel_montagem.blend` junta as submontagens.
 
-Peças repetidas são um só ficheiro, posto várias vezes. As ferragens vêm todas de `biblioteca.blend`. Só falta separar `eixo_x_extrusor.blend`.
+Peças repetidas são um só ficheiro, posto várias vezes. As ferragens vêm todas de `biblioteca.blend`.
 
  Unidades em milímetros (1 unidade = 1 mm); vista 3D com clipping de 100 a 1 000 000 mm.
 
