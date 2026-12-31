@@ -21,10 +21,10 @@ def espalha(nome, peca, pts, cols):
     """pts: [(posição, rotação)]"""
     o = D.objects.get(nome)
     if o: D.objects.remove(o)
-    me = D.meshes.new(nome); me.from_pydata([tuple(p) for p, r in pts], [], []); a = me.attributes.new('rot', 'FLOAT_VECTOR', 'POINT')
+    me = D.meshes.new(nome); me.from_pydata([tuple(p) for p, r in pts], [], []); a = me.attributes.new('rot', 'FLOAT_VECTOR', 'POINT')   # o nome certo acerta-se em baixo, conforme o grupo do ficheiro
     for i, (p, r) in enumerate(pts): a.data[i].vector = r
     o = D.objects.new(nome, me); [c.objects.link(o) for c in cols]; m = o.modifiers.new('Distribuir fixação', 'NODES')
-    g = D.node_groups.get('Distribuir fixação') or liga('estrutura.blend', 'node_groups', ['Distribuir fixação'], False)[0]; m.node_group = g; poe(m, 'Peça da biblioteca', peca); return o
+    g = D.node_groups.get('Distribuir fixação') or liga('estrutura.blend', 'node_groups', ['Distribuir fixação'], False)[0]; m.node_group = g; poe(m, 'Peça da biblioteca', peca); me.attributes['rot'].name = next(i.default_value for n in g.nodes if n.bl_idname == 'GeometryNodeInputNamedAttribute' for i in n.inputs if i.type == 'STRING'); return o
 def peca(nome): return next((o for o in D.objects if o.library and o.name == nome), None) or liga('biblioteca.blend', 'objects', [nome])[0]
 def rot(sentido, vertical):
     """eixo do fuso para sentido*X; ao comprido em Y, ou em Z se vertical"""

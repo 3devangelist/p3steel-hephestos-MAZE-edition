@@ -25,7 +25,7 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 
 ## Ventiladores, fusos e suportes das fontes
 
-Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventiladores.py` (furos de 2 mm e parafusos Bossard dos dois ventiladores), `tampa_rasgos.py` (passa-fios da tampa dos 230 V), `suportes_e_fusos.py` (fuso único na biblioteca e moldura da Anet a partir dos furos da fonte) e `separar_suportes.py` (suportes das fontes em ficheiros próprios).
+Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventiladores.py` (furos de 2 mm e parafusos Bossard dos dois ventiladores), `tampa_rasgos.py` (passa-fios da tampa dos 230 V), `suportes_e_fusos.py` (fuso único na biblioteca e moldura da Anet a partir dos furos da fonte), `separar_suportes.py` (suportes das fontes em ficheiros próprios) e `fuso_face_plana.py` (face de fora do fuso toda plana).
 
 ## Pontas do X
 
