@@ -22,3 +22,7 @@ Para correr: `blender -b blender/eixo_x_extrusor.blend --python scripts/nome.py`
 ## Correia do Y
 
 `correia_y_mesa.py` fez a correia do Y que acompanha a mesa. Já foi corrido. Na montagem basta mover `EIXO Y - MESA (anda no Y)`: as pontas presas andam com a mesa e o rolo e a polia rodam.
+
+## Ventiladores, fusos e suportes das fontes
+
+Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventiladores.py` (furos de 2 mm e parafusos Bossard dos dois ventiladores), `tampa_rasgos.py` (passa-fios da tampa dos 230 V), `suportes_e_fusos.py` (fuso único na biblioteca e moldura da Anet a partir dos furos da fonte) e `separar_suportes.py` (suportes das fontes em ficheiros próprios).

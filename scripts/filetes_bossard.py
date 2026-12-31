@@ -82,7 +82,8 @@ def filetes(peca, furos, especial=None):         # furos: [(boca, direção)] em
         L(o['Furo %d' % i], q.inputs['Entrada (mm)']); L(o['Furo da rosca (mm)'], q.inputs['Furo (mm)'])
         L(o['Filete do furo %d (mm)' % i] if i in especial else o['Filete na entrada (mm)'], q.inputs['Filete (mm)']); L(q.outputs[0], bo.inputs[1])
     sw = n('GeometryNodeSwitch', input_type='GEOMETRY'); L(o['Fazer os filetes'], sw.inputs[0]); L(o['Peça'], sw.inputs[1]); L(bo.outputs[0], sw.inputs[2])
-    f = n('NodeGroupOutput'); L(sw.outputs[0], f.inputs[0]); arruma(g)
+    sm = n('GeometryNodeSetMaterial'); L(sw.outputs[0], sm.inputs['Geometry']); sm.inputs['Material'].default_value = mat
+    f = n('NodeGroupOutput'); L(sm.outputs[0], f.inputs[0]); arruma(g)
     x = ob.modifiers.new(N, 'NODES'); x.node_group = g; x.show_expanded = False
     bpy.context.view_layer.update(); print('#', peca, len(furos), 'furos', flush=True)
 S = math.sqrt(1 - .54464 ** 2); X, _X, Z, Y = (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 1, 0)
@@ -94,7 +95,8 @@ LRS = [((-52.95, 42.5, -1.4), Z), ((-52.95, 2.5, -1.4), Z), ((7.15, 41.5, -1.4),
 T230 = [((121.55, 60.5, 10), X), ((121.55, 100.5, 10), X)]
 TUDO = {
  'caixa_mks.blend': [('Caixa MKS - Base', APERTO + MKS + MOSFET + TAMPA + [((-27.4, 102, 17.5), Z)], {16: (.58, 'Parafuso do tubo de PTFE: a rosca começa dentro da passagem de 3,2 mm, não cabe mais')})],
- 'estrutura.blend': [('P3STEEL-Frame_Fonte', [((120.025, y, z), X) for y, z in ((20.5, 95), (60.5, 95), (21.5, 155.1), (21.5, 215.1))]), ('Suporte da fonte LRS-350', LRS), ('Suporte da fonte LRS-350 (moldura)', LRS)],
+ 'suporte_fonte_anet.blend': [('P3STEEL-Frame_Fonte', [((120.02, y, z), X) for y, z in ((60.5, 95), (21.5, 155.1), (21.5, 215.1))])],
+ 'suporte_fonte_lrs350.blend': [('Suporte da fonte LRS-350', LRS), ('Suporte da fonte LRS-350 (moldura)', LRS)],
  'tampa_230v.blend': [('Tampa 230 V - Anet A8 (peça)', T230), ('Tampa 230 V - LRS-350 (peça)', T230)],
  'eixo_x_extrusor.blend': [('x_end_motor', [((8.6368, 17.389, -5.9954), Z), ((21.3648, 4.661, -5.9954), Z), ((24.5107, 21.4827, 6.1), (-.54464, -S, 0)), ((24.5107, 21.4827, 40.1), (-.54464, -S, 0))]),
                            ('x_end_idler', [((6.3643, 6.3658, -2.1871), Z), ((-6.3637, -6.3622, -2.1871), Z), ((-9.5096, 10.4595, 9.9083), (.54464, -S, 0)), ((-9.5096, 10.4595, 43.9083), (.54464, -S, 0))])],

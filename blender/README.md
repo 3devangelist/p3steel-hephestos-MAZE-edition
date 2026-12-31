@@ -5,7 +5,8 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | Ficheiro | Conteúdo |
 |---|---|
 | `P3Steel_montagem.blend` | A máquina completa. Só tem ligações e o texto `Anexo`, com as notas. |
-| `estrutura.blend` | Chapas da P3Steel, suportes das fontes (Anet A8 e LRS-350-24) e parafusos |
+| `estrutura.blend` | Chapas da P3Steel e parafusos |
+| `suporte_fonte_anet.blend`, `suporte_fonte_lrs350.blend` | Suportes impressos das duas fontes, com os fusos e os parafusos. O da LRS-350 tem duas versões, chapa e moldura |
 | `eixo_x_extrusor.blend` | Todo o eixo X, porcas T8, rolamentos do Z e extrusor. O carro X à vista é o da Bear; o anterior (DissEd e Prusa) está escondido, como opção. |
 | `eixo_y.blend`, `eixo_z.blend` | Eixos Y e Z |
 | `cama_mk2b.blend` | Cama aquecida MK2B (vermelha, 214 x 214 mm), vidro, parafusos e molas |
@@ -16,7 +17,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `klicky_sonda.blend`, `doca_klicky.blend` | Sonda do Z que se encaixa por ímanes no extrusor, e a doca dela. Proposta, na coleção `DOCA DA SONDA (proposta)` |
 | `fim_de_curso_z.blend` | Fim de curso do Z, atrás da máquina, preso ao recorte de cima da chapa principal, do lado esquerdo; toca-lhe o motor do X. Está na mesma coleção da doca |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
-| `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. |
+| `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. O `Fuso do rasgo`, que prende os suportes das fontes, a tampa dos 230 V e a caixa da MKS à chapa, também está aqui: muda-se uma vez e muda em todos. |
 | `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. São duas máquinas: na montagem cada placa e cada fonte é uma opção que se liga e desliga, nas coleções `PLACAS` e `FONTES`. |
 | `hdri/` | Imagem de ambiente que ilumina a montagem |
 | `extrusor/` | Interior do extrusor Bondtech |
@@ -31,8 +32,9 @@ Cada furo de 2 mm onde um parafuso Bossard rosca no plástico leva um filete de 
 
 ## Por resolver
 
-- **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Falta o parafuso.
-- **Suporte da fonte LRS-350-24:** há duas versões em `estrutura.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
+- **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Os dois parafusos Bossard dela já estão no modelo; no de cima há só 4 mm de plástico.
+- **Suporte da fonte da Anet:** o entre-eixos dos furos (86 x 126 mm) vem de um STL. Confirmar na fonte real antes de imprimir.
+- **Suporte da fonte LRS-350-24:** há duas versões em `suporte_fonte_lrs350.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
 - **Caixa da MKS, versão 1.1:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
 - **Tampa dos 230 V:** falta imprimir e testar. Confirmar na fonte da Anet a posição e a rosca do furo M3, e as ligações da tomada com o multímetro, com a ficha fora da tomada.
 - **Correia do Y paralela:** falta imprimir e testar o suporte do rolo e o tensor com a ponte à frente. Os suportes metálicos do rolo estão escondidos em `eixo_y.blend`.
