@@ -10,3 +10,5 @@ Thumbs.db
 
 # Cópias de segurança, ficam só no PC
 copias_de_seguranca/
+__pycache__/
+*.pyc
