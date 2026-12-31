@@ -36,3 +36,7 @@ Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventilador
 `lista_pecas.py` é um add-on do Blender. Conta as peças e as ferragens visíveis na montagem, pelos nomes, e grava duas tabelas em CSV ao lado dela. Instala-se em Preferences > Add-ons > Install from Disk e aparece no separador `Peças` da vista 3D (tecla N).
 
 `biblioteca_ferragens.py` pôs na `biblioteca.blend` as ferragens que faltavam, com a designação no nome. Já foi corrido.
+
+## Separação por peças
+
+`separar_pecas.py` separou a estrutura, os suportes das fontes e a tampa em peças. `comparar_submontagens.py antes.blend depois.blend` diz se tudo ficou igual e no mesmo sítio.

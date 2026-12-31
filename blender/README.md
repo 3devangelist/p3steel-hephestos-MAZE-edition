@@ -22,7 +22,17 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `hdri/` | Imagem de ambiente que ilumina a montagem |
 | `extrusor/` | Interior do extrusor Bondtech |
 
-Cada peça altera-se no ficheiro do seu módulo. Unidades em milímetros (1 unidade = 1 mm); vista 3D com clipping de 100 a 1 000 000 mm.
+## Como está dividido
+
+São três níveis, como num CAD:
+
+1. `pecas/<grupo>/<peça>.blend`: uma peça por ficheiro. É aqui que se altera a peça.
+2. Os ficheiros da tabela acima são as submontagens. Só juntam peças e ferragens.
+3. `P3Steel_montagem.blend` junta as submontagens.
+
+Peças repetidas são um só ficheiro, posto várias vezes. As ferragens vêm todas de `biblioteca.blend`. Já estão assim a estrutura, os suportes das fontes e a tampa dos 230 V; os outros grupos seguem-se.
+
+ Unidades em milímetros (1 unidade = 1 mm); vista 3D com clipping de 100 a 1 000 000 mm.
 
 ## Materiais das peças impressas
 
