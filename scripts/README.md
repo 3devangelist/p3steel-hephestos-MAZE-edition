@@ -39,4 +39,4 @@ Já foram corridos, por esta ordem, e ficam aqui como registo: `furos_ventilador
 
 ## Separação por peças
 
-`separar_pecas.py` separou a estrutura, os suportes das fontes e a tampa em peças. `comparar_submontagens.py antes.blend depois.blend` diz se tudo ficou igual e no mesmo sítio.
+`separar_pecas.py` separou a estrutura, os suportes das fontes e a tampa em peças. `comparar_submontagens.py antes.blend depois.blend` diz se tudo ficou igual e no mesmo sítio. Os scripts dos outros grupos estão em `separacao/`.

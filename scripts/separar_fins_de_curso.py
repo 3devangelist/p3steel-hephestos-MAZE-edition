@@ -7,7 +7,7 @@ X, Y, X2, Y2 = 'FIM DE CURSO X', 'FIM DE CURSO Y', 'Fim de curso X - proposta 2 
 OP = 'Opção antiga, substituída pela proposta 3. Fica guardada e escondida na submontagem.'
 # ficheiro: (coleção da peça, tipo, objetos, coleção da submontagem, nota)
 PECAS = {
- 'clipe_fim_de_curso_x': ('Clipe do fim de curso X', 'Imprimir', ['Clipe do fim de curso X'], X, 'Entra pela frente, entre os dois varões do X, e encosta ao x_end_motor. Segura a placa vermelha com um Bossard 3x8 por trás e um batente na aresta.'),
+ 'clipe_fim_de_curso_x': ('Clipe do fim de curso X', 'Imprimir', ['Clipe do fim de curso X'], X, 'Entra pela frente, entre os dois varões do X, e encosta ao x_end_motor. Segura a placa vermelha com um Bossard 3x8 por trás. Para a placa não rodar, a aresta dela encosta à face do x_end_motor.'),
  'suporte_fim_de_curso_y': ('Suporte do fim de curso Y (lado direito)', 'Imprimir', ['Suporte do fim de curso Y (lado direito)'], Y, None),
  'cabo_fim_de_curso_y': ('Cabo do fim de curso Y (lado direito)', 'Ignorar', ['Cabo do fim de curso Y (lado direito)'], Y, 'Só para ver o caminho: passa por baixo do motor para o lado esquerdo.'),
  'suporte_fim_de_curso_x_proposta_2': ('Suporte do fim de curso X', 'Imprimir', ['Suporte do fim de curso X'], X2, OP),
