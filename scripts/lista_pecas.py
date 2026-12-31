@@ -14,6 +14,7 @@ Marcas (propriedades personalizadas, todas opcionais):
               num objeto: esse objeto é uma peça desse tipo.
               Valores: Imprimir, Chapa, Comprar, Ferragem, Ignorar.
               "Ignorar" num Empty da montagem deixa de fora tudo o que ele traz.
+  peca_medida num objeto ou coleção: texto que substitui as medidas da caixa.
   peca_grupo  num Empty da montagem: nome do grupo (senão, o nome do Empty).
 Sem marcas decide-se pelo nome e pelo material.
 
@@ -23,7 +24,7 @@ Nomes: o que vier depois de " | " é o sítio e não conta para a tabela
 bl_info = {
     "name": "Lista de peças e ferragens",
     "author": "P3Steel Hephestos Maze Edition",
-    "version": (2, 0, 0),
+    "version": (2, 1, 0),
     "blender": (4, 2, 0),
     "location": "Vista 3D > N > Peças",
     "description": "Conta as peças visíveis por tipo e por grupo e exporta em CSV",
@@ -36,6 +37,7 @@ import re
 import traceback
 from collections import Counter, defaultdict
 
+import bmesh
 import bpy
 from bpy.app.handlers import persistent
 
@@ -56,6 +58,7 @@ IGNORAR = r"cabo do|klicky - canal|referência"
 FORA = r"versão anterior|para comparar|área"
 # objetos soltos que são uma só peça comprada
 JUNTAR = [(r"BMG - ", "Extrusor Bondtech BMG"), (r"Switch\b", "Microswitch da sonda")]
+SECCAO_GT2 = 5.838  # mm2
 FICHEIROS_INTEIROS = {"bondtech_interior.blend": "Extrusor Bondtech BMG"}
 # --------------------------------------------------------------------------------
 
@@ -110,7 +113,7 @@ def nome_comprado(nome, dim):
 
 def marca(bloco, nome="peca_tipo"):
     valor = str(bloco.get(nome, "") or "").strip()
-    if nome == "peca_grupo" or not valor:
+    if nome != "peca_tipo" or not valor:
         return valor
     for tipo in list(TIPOS) + ["Ignorar"]:
         if valor.lower().startswith(tipo.lower()):
@@ -118,8 +121,22 @@ def marca(bloco, nome="peca_tipo"):
     return "?"
 
 
+def comprimento_gt2(malha):
+    """Comprimento de uma correia GT2 de 6 mm, seja qual for a volta que dá:
+    o volume a dividir pela secção média (a do Y mede 656,25 mm)."""
+    bm = bmesh.new()
+    bm.from_mesh(malha)
+    volume = abs(bm.calc_volume())
+    bm.free()
+    return volume / SECCAO_GT2
+
+
+def ficheiro(bloco):
+    return os.path.basename(bloco.library.filepath.replace("\\", "/")) if bloco.library else ""
+
+
 def conjuntos():
-    """{objeto original: (tipo, nome)} das coleções que são uma só peça."""
+    """{objeto original: (tipo, nome, medida)} das coleções que são uma só peça."""
     mapa, instanciadas, inteiras = {}, set(), defaultdict(set)
     for ob in bpy.data.objects:
         if ob.instance_type == 'COLLECTION' and ob.instance_collection:
@@ -128,14 +145,12 @@ def conjuntos():
         tipo, nome = marca(col), sem_sitio(col.name)
         lib = col.library.filepath.replace("\\", "/") if col.library else ""
         if not tipo and col in instanciadas:
-            if os.path.basename(lib) in FICHEIROS_INTEIROS:
-                tipo, nome = "Comprar", FICHEIROS_INTEIROS[os.path.basename(lib)]
-            elif "/eletronica/" in lib:
+            if "/eletronica/" in lib:
                 tipo = "Comprar"
         if tipo:
             inteiras[col.library].add(col)
             for ob in col.all_objects:
-                mapa[ob.as_pointer()] = tipo, nome
+                mapa[ob.as_pointer()] = tipo, nome, marca(col, "peca_medida")
     # Num ficheiro com uma só peça, o que os Geometry Nodes dela vão buscar fora
     # da coleção (pinos de uma placa, por exemplo) também faz parte dela.
     de_outras = {ob.as_pointer() for c in instanciadas if c not in inteiras[c.library]
@@ -144,7 +159,7 @@ def conjuntos():
         k = ob.as_pointer()
         if (ob.library and len(inteiras.get(ob.library, ())) == 1
                 and k not in mapa and k not in de_outras):
-            mapa[k] = "Ignorar", ob.name
+            mapa[k] = "Ignorar", ob.name, ""
     return mapa
 
 
@@ -153,6 +168,8 @@ def decidir(orig, malha, dim):
     nome, tipo = sem_sitio(orig.name), marca(orig)
     materiais = " ".join(m.name for m in malha.materials if m).upper()
     if not tipo:
+        if ficheiro(orig) in FICHEIROS_INTEIROS:
+            return "Comprar", FICHEIROS_INTEIROS[ficheiro(orig)]
         for padrao, junto in JUNTAR:
             if re.match(padrao, nome, re.I):
                 return "Comprar", junto
@@ -169,6 +186,8 @@ def decidir(orig, malha, dim):
             return "Ferragem", peca or limpar(nome)
     if not tipo and not re.match(COMPRAR, nome, re.I) and re.match(COMPRAR, orig.data.name, re.I):
         return "Comprar", sem_sitio(orig.data.name)
+    if re.match("correia", nome, re.I) and tipo in ("", "Comprar"):
+        return "Comprar", f"Correia GT2 6 mm x{comprimento_gt2(malha):.0f}"
     if tipo == "Comprar" or not tipo and re.match(COMPRAR, nome, re.I):
         return "Comprar", nome_comprado(nome, dim)
     if not tipo:
@@ -265,11 +284,14 @@ def contar(context):
     for k in maior.values():
         orig, _, dim, malha = info[k]
         junto = mapa.get(k[0])
-        tipo, nome = junto or decidir(orig, malha, dim)
+        tipo, nome = junto[:2] if junto else decidir(orig, malha, dim)
         if tipo == "Ignorar":
             continue
         if junto or nome in {n for _, n in JUNTAR}:
-            juntas[tipo, nome].append((vistos[k], dim))
+            texto = junto[2] if junto else ""
+            if not texto and re.match("correia", nome, re.I):
+                texto = f"comprimento {comprimento_gt2(malha):.0f}"
+            juntas[tipo, nome].append((vistos[k], dim, texto))
             continue
         # ferragens e compras: o nome chega; o resto junta-se pela malha igual
         if tipo in ("Ferragem", "Comprar"):
@@ -280,7 +302,10 @@ def contar(context):
                 if c[:2] == chave[:2] and all(abs(a - b) < 0.5 for a, b in zip(c[2], dim)):
                     chave = c
         p = soltas.setdefault(chave, {"tipo": tipo, "nomes": [], "medidas": set(),
-                                      "n": Counter()})
+                                      "n": Counter(), "texto": ""})
+        p["texto"] = p["texto"] or marca(orig, "peca_medida")
+        if nome.startswith("Correia GT2"):
+            p["texto"] = "comprimento " + nome.split("x")[-1]
         p["nomes"].append(nome)
         p["medidas"].add(dim)
         p["n"].update(vistos[k])
@@ -288,10 +313,10 @@ def contar(context):
     for (tipo, nome), membros in juntas.items():
         # cada peça tem todas as malhas: quantas há é o mínimo entre elas
         n = Counter()
-        for grupo in {g for c, _ in membros for g, _ in c}:
-            totais = [sum(v for (g, _), v in c.items() if g == grupo) for c, _ in membros]
+        for grupo in {g for c, *_ in membros for g, _ in c}:
+            totais = [sum(v for (g, _), v in c.items() if g == grupo) for c, *_ in membros]
             n[grupo, False] = min(t for t in totais if t)
-        pecas.append({"tipo": tipo, "nomes": [nome], "n": n,
+        pecas.append({"tipo": tipo, "nomes": [nome], "n": n, "texto": membros[0][2],
                       "medidas": {membros[0][1]} if len(membros) == 1 else set()})
 
     linhas = []
@@ -305,7 +330,7 @@ def contar(context):
         linhas.append({
             "tipo": p["tipo"], "peca": nome, "quantidade": sum(grupos.values()),
             "grupos": dict(sorted(grupos.items())),
-            "medidas": " x ".join(f"{d:g}".replace(".", ",") for d in reversed(medidas)),
+            "medidas": p.get("texto") or " x ".join(f"{d:g}".replace(".", ",") for d in reversed(medidas)),
             "nota": aviso(p["tipo"], nome, p["medidas"],
                           sum(v for (_, e), v in p["n"].items() if e))})
 
@@ -318,6 +343,27 @@ def contar(context):
         return ORDEM.index(l["tipo"]), familia, re.split(r"\d", nome)[0], numeros, nome
 
     return sorted(linhas, key=ordem)
+
+
+def fora_da_conta(context):
+    """(grupos escondidos à mão, opções desligadas pela coleção)."""
+    ligadas, desligadas = set(), set()
+
+    def ver(lc, ativa):
+        ativa = ativa and not (lc.exclude or lc.hide_viewport or lc.collection.hide_viewport)
+        (ligadas if ativa else desligadas).update(lc.collection.objects)
+        for filha in lc.children:
+            ver(filha, ativa)
+
+    ver(context.view_layer.layer_collection, True)
+
+    def interessa(ob):
+        nomes = [ob.name] + [c.name for c in ob.users_collection]
+        return (ob.instance_type == 'COLLECTION' and marca(ob) != "Ignorar"
+                and not any(re.search(FORA, n, re.I) for n in nomes))
+
+    mao = [ob.name for ob in ligadas if interessa(ob) and (ob.hide_viewport or ob.hide_get())]
+    return sorted(mao), sorted(ob.name for ob in desligadas - ligadas if interessa(ob))
 
 
 def por_grupo(linhas):
@@ -338,7 +384,7 @@ def resumo(linhas):
     return [f"{TIPOS[t]}: {totais[t]}" for t in ORDEM if totais[t]]
 
 
-def escrever_csv(linhas, caminho):
+def escrever_csv(linhas, caminho, fora=((), ())):
     """CSV para o Excel em português: ponto e vírgula, UTF-8 com BOM."""
     with open(caminho, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, delimiter=";")
@@ -346,6 +392,9 @@ def escrever_csv(linhas, caminho):
         for l in linhas:
             w.writerow([TIPOS[l["tipo"]], l["peca"], l["quantidade"], onde(l),
                         l["medidas"], l["nota"]])
+        for nomes, nota in zip(fora, ("escondido à mão", "opção desligada")):
+            for nome in nomes:
+                w.writerow(["Fora da conta", "", "", nome, "", nota])
 
 
 def exportar(linhas):
@@ -359,7 +408,7 @@ def exportar(linhas):
         for sufixo in ("", "_2", "_3", "_4"):
             caminho = os.path.join(pasta, f"{nome}_{parte}{sufixo}.csv")
             try:
-                escrever_csv(dados, caminho)
+                escrever_csv(dados, caminho, _fora)
                 feitos.append(caminho)
                 break
             except PermissionError:
@@ -378,7 +427,7 @@ def encher(wm, linhas):
     wm.pecas_indice = 0
 
 
-_linhas = []
+_linhas, _fora = [], ([], [])
 
 
 def mudar_vista(self, context):
@@ -386,8 +435,8 @@ def mudar_vista(self, context):
 
 
 def atualizar(context):
-    global _linhas
-    _linhas = contar(context)
+    global _linhas, _fora
+    _linhas, _fora = contar(context), fora_da_conta(context)
     mudar_vista(context.window_manager, context)
     return _linhas
 
@@ -426,7 +475,16 @@ class PECAS_UL_tabela(bpy.types.UIList):
                 else 0 for i in itens], []
 
 
+def desenhar_fora(layout):
+    if _fora[0]:
+        col = layout.box().column(align=True)
+        col.label(text="Escondidos à mão, fora da conta:", icon='ERROR')
+        for i in range(0, len(_fora[0]), 4):
+            col.label(text=", ".join(_fora[0][i:i + 4]))
+
+
 def desenhar(layout, wm, linhas):
+    desenhar_fora(layout)
     layout.row(align=True).prop(wm, "pecas_tipo", expand=True)
     layout.prop(wm, "pecas_por_grupo")
     for coluna, titulo in zip(colunas(layout), ("Qtd.", "Peça", "Tipo", "Grupo")):
@@ -441,6 +499,8 @@ def desenhar(layout, wm, linhas):
         if it.nota:
             col.label(text=it.nota, icon='ERROR')
     layout.label(text="   ".join(resumo(_linhas)))
+    if _fora[1]:
+        layout.label(text=f"Opções desligadas, fora da conta: {len(_fora[1])} (ver no CSV)")
 
 
 class PECAS_OT_contar(bpy.types.Operator):
@@ -458,6 +518,8 @@ class PECAS_OT_contar(bpy.types.Operator):
             self.report({'WARNING'}, f"Tabela feita, mas o CSV não foi gravado: {e}")
             return {'FINISHED'}
         wm.pecas_csv = caminhos[0]
+        if _fora[0]:
+            self.report({'WARNING'}, "Fora da conta, por estarem escondidos: " + ", ".join(_fora[0]))
         self.report({'INFO'}, f"{', '.join(resumo(linhas))}. CSV: {caminhos[0]}")
         return {'FINISHED'}
 
@@ -493,6 +555,7 @@ class PECAS_PT_painel(bpy.types.Panel):
         col.operator("pecas.janela", text="Abrir a lista numa janela", icon='WINDOW')
         col.operator("pecas.contar", icon='FILE_REFRESH')
         self.layout.prop(context.scene, "pecas_ao_gravar")
+        desenhar_fora(self.layout)
         for texto in resumo(_linhas):
             self.layout.label(text=texto)
         if wm.pecas_csv:
