@@ -42,7 +42,9 @@ def anima(o, k):                              # k: {eixo: [(fotograma, valor, in
 G = {n: ob[n] for n in ('EXTRUSOR', 'EIXO X', 'CORREIA X', 'FIM DE CURSO X', 'KLICKY - Sonda', 'EIXO Y - MESA (anda no Y)', 'CAMA MK2B', 'ÁREA REAL DO BICO')}
 cab, sonda = G['EXTRUSOR'], G['KLICKY - Sonda']
 no_z = [G[n] for n in ('EIXO X', 'CORREIA X', 'FIM DE CURSO X')]; no_y = {G['EIXO Y - MESA (anda no Y)']: 0, G['CAMA MK2B']: -31.99, G['ÁREA REAL DO BICO']: -31.99}
-for o in G.values(): limpa(o)
+no_y = {o: b for o, b in no_y.items() if o.parent != G['EIXO Y - MESA (anda no Y)']}      # o que está preso à mesa já anda com ela
+for o in G.values():
+    if o.parent != G['EIXO Y - MESA (anda no Y)']: limpa(o)
 cab.location.x = X0; sonda.location = (X0, 0, Z0)
 for o in no_z: o.location.z = Z0
 for o, b in no_y.items(): o.location.y = b + MY
