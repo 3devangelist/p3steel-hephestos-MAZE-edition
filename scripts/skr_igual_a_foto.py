@@ -7,9 +7,9 @@ F, TXT, FONTE = sys.argv[1:4]
 bpy.ops.wm.open_mainfile(filepath=F); D = bpy.data
 placa = D.objects['SKR E3-DIP V1.1']; col = D.collections['SKR E3-DIP V1.1']
 # texto V1.1
-im = next(i for i in D.images if i.name == 'skr_e3_dip_textos.png')
-with open(TXT, 'rb') as f: b = f.read()
-im.pack(data=b, data_len=len(b)); im.filepath = '//texturas/skr_e3_dip_v1.1_textos.png'; im.name = 'skr_e3_dip_v1.1_textos.png'
+velha = next(i for i in D.images if i.name == 'skr_e3_dip_textos.png')
+im = D.images.load(TXT, check_existing=False); im.name = 'SKR V1.1 - serigrafia'; im.colorspace_settings.name = velha.colorspace_settings.name; im.pack(); im.filepath = '//texturas/skr_e3_dip_v1.1_textos.png'
+velha.user_remap(im); D.images.remove(velha)
 def mat(n, cor, metal=0., rug=.5):
     m = D.materials.get(n)
     if not m:
