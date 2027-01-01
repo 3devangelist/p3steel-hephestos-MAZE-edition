@@ -163,9 +163,13 @@ def coluna(bib):
     abas = k.casco('Parede da porca M3 (original)', [(u, v, z) for (u, v), zs in (((9.29, -21.37), (-13.5, -10.16)), ((8.98, -20.24), (-13.5, -10.5)), ((6.29, -17.54), (-13.5, -10.5)), ((5.15, -17.23), (-13.5, -10.16)), ((6., -20.5), (-13.5, -9.5))) for z in zs])
     k.saida('Soma', k.boole('UNION', 'Coluna', manga, fora, lig, cb, pb, rb, cc, cima))
     casa = k.boole('UNION', 'Encosto da casa à face de dentro', casa, k.caixa('', (0., 3.), (-10.157, -8.), (-alt, 0.)))
-    cone = k.cone('Chanfro de revolução por baixo da casa (adaptada)', S, -alt - I['Chanfro da porca T8: altura (mm)'], .01 - alt, 12.5 - I['Chanfro da porca T8: largura (mm)'], 12.51)
-    cone = k.boole('DIFFERENCE', 'Chanfro com a passagem das porcas M3', cone, k.casco('Passagem', [ap(a, b, z) for a, b in ((4.2, 1.), (4.2, -14.6), (14.4, -14.6), (15.84, -10.), (15.84, 1.)) for z in (-40., -7.)]))
-    k.saida('Casa', k.liga(ad, k.boole('UNION', '', casa, cone), k.boole('UNION', '', casa, abas)))
+    # apoio de revolução: perfil da borda da casa até ao fuso, rodado desde a parede de trás (150° à volta do fuso) para a frente
+    ha = I['Apoio da porca T8: altura (mm)']; ca = I['Apoio da porca T8: chanfro (mm)']; fim = (I['Apoio da porca T8: ângulo (°)'] + 150.) * (math.pi / 180.)
+    def em(pts, ang): return k.tr(k.casco('', pts), (*S, 0.), (0., 0., ang))
+    meia = [(u, v, z) for u in (-20., 20.) for v in (0., 20.) for z in (-60., 1.)]         # tudo o que fica para lá de um plano que passa no eixo
+    canto = [(u, v, -alt - ha + z) for u in (-20., 20.) for v, z in ((1., -1.), (1., ca + 1.), (-ca - 1., -1.))]
+    apoio = k.boole('DIFFERENCE', 'Apoio de revolução (adaptada)', k.boole('UNION', 'Perfil rodado, encostado à parede', k.cil('Perfil rodado', S, -alt - ha, .01 - alt, 12.5), k.caixa('', (0., 3.), (-10.157, -8.), (-alt - ha, .01 - alt))), em(meia, fim), em(meia, math.radians(100. + 180.)), em(canto, fim), k.caixa('À face de dentro', (-5., 0.), (-40., 5.), (-60., 1.)))
+    k.saida('Casa', k.liga(ad, k.boole('UNION', '', casa, apoio), k.boole('UNION', '', casa, abas)))
     k.secao('Furo do rolamento'); r = I['Rolamento: diâmetro do furo (mm)'] / 2
     fr = k.cil('Furo do rolamento', B, -H - 1, 1., r)
     bat = k.boole('DIFFERENCE', 'Batentes entre os dois LM8UU (original)', fr, k.tr(k.caixa('', (6.0, 12.), (-8., 8.), (-33.8, -24.7)), (*B, 0.), (0., 0., math.radians(35))), k.caixa('', (B[0] - 12., B[0] - 6.003), (-23., -7.), (-33.8, -24.7)))
@@ -208,7 +212,7 @@ MED_COL = [
  ('Rolamento: diâmetro do furo (mm)', 15.13, 'O da Bear. Na adaptada leva um LM8LUU; na original, dois LM8UU'), ('Batente: altura (mm)', 6.42, 'Só na adaptada: fundo onde o rolamento comprido encosta'), ('Batente: diâmetro interior (mm)', 11.0, 'Só na adaptada'),
  ('Porca T8: altura da casa (mm)', 8.0, 'Só na adaptada: plástico que agarra os Bossard 3x10. Na Bear são 13,5'), ('Porca T8: furo do corpo (mm)', 10.5, 'Só na adaptada: passam o corpo da porca T8 e o fuso'),
  ('Porca T8: entre parafusos (mm)', 18.0, 'Só na adaptada: porca da Ender 3'), ('Porca T8: furo da rosca (mm)', 2.0, 'Só na adaptada: Bossard BN 2043 de 3 mm, direto no plástico'), ('Porca T8: fundo do furo (mm)', 9.0, 'Só na adaptada'), ('Filete na boca dos furos Bossard (mm)', 1.0, 'Só na adaptada')]
-MED_COL += [('Chanfro da porca T8: altura (mm)', 8.0, 'Só na adaptada: perfil rodado à volta do fuso, por baixo da casa da porca. O dobro dos 4 mm da Bear; 0,1 tira o chanfro'), ('Chanfro da porca T8: largura (mm)', 8.0, 'Só na adaptada: quanto o perfil recua desde a borda da casa. Igual à altura dá 45°')]
+MED_COL += [('Apoio da porca T8: ângulo (°)', 30.0, 'Só na adaptada: quanto o perfil roda à volta do fuso, da parede para a frente'), ('Apoio da porca T8: altura (mm)', 8.0, 'Só na adaptada: altura do perfil por baixo da casa. O dobro dos 4 mm da Bear'), ('Apoio da porca T8: chanfro (mm)', 4.0, 'Só na adaptada: chanfro a 45° na aresta de baixo onde a rotação acaba')]
 MED_COL.append(('Aperto: porca M3 entre faces, com folga (mm)', 5.7, 'Só na adaptada. Na Bear são 5,37, e a porca entra à força'))
 MED_VAR = [('Varões: diâmetro do furo (mm)', 8.154, ''), ('Varões: entre centros (mm)', 45.0, ''), ('Varões: fundo do furo na adaptada (mm)', None, 'Os varões desta máquina são mais compridos do que os da Prusa'), ('Fendas de reforço', True, 'Fendas de 0,1 mm da Bear, por dentro, que obrigam o programa de corte a pôr mais paredes; não se veem')]
 
@@ -324,9 +328,9 @@ def peca(nome, g, mat):
         if i.item_type == 'SOCKET' and i.in_out == 'INPUT': getattr(m.properties.inputs, i.identifier).value = mat if i.name == 'Material' else i.default_value
     o.update_tag(); bpy.context.view_layer.update(); return o
 NOTA = {'x_end_motor': '- Sem o pé de 4 mm com os dois furos do fim de curso, que não se usa; a face de baixo fica a 58 mm do topo.\n- Furos dos varões do X 6,5 mm mais fundos.\n', 'x_end_idler': '- Face da frente e encaixe do esticador 1,8 mm e 2,1 mm mais para fora, para o nosso esticador.\n- Furos dos varões do X abertos até à face de fora.\n'}
-def limites(g):         # até onde se pode arrastar cada medida do chanfro
+def limites(g):         # até onde se pode arrastar cada medida do apoio
     for i in g.interface.items_tree:
-        if i.item_type == 'SOCKET' and i.name.startswith('Chanfro da porca T8'): i.min_value = .1; i.max_value = 12. if 'largura' in i.name else 30.
+        if i.item_type == 'SOCKET' and i.name.startswith('Apoio da porca T8'): i.min_value = .1; i.max_value = 120. if 'ângulo' in i.name else 30.
 def anexo(n): return f"""{n}, copiado da Bear e adaptado à P3Steel (1 de janeiro de 2027)
 
 Peça do eixo X. Ligar a coleção "{n}", com o Empty na origem: está em coordenadas da máquina.
@@ -337,7 +341,7 @@ Origem: x_end da BearExxa, versão MK2.5S, de Grégoire Saunier (github.com/greg
 
 O que muda na adaptada:
 - Casa da porca do Z com 8 mm em vez de 13,5; furo de 10,5 mm e dois Bossard BN 2043 3x10 para a porca T8 da Ender 3, em vez da porca da Prusa com M3.
-- Chanfro a 45° por baixo da casa da porca, com 8 mm em vez de 4 e de revolução à volta do fuso, para a casa não dobrar. Afina-se em duas entradas, altura e largura.
+- Apoio por baixo da casa da porca com 8 mm em vez de 4, feito em revolução: o perfil roda 30° à volta do fuso, da parede para a frente, e a aresta onde acaba leva um chanfro de 4 mm. Ângulo, altura e chanfro são entradas.
 - Aba de cima do aperto igual à de baixo, porque a casa da porca ficou mais baixa.
 - Cavidade das porcas M3 do aperto com 5,7 mm entre faces em vez de 5,37, para a porca entrar sem forçar.
 - Um rolamento LM8LUU com batente em baixo, em vez de dois LM8UU com batentes a meio.
