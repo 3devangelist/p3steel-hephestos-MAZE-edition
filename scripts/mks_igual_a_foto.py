@@ -1,4 +1,4 @@
-"""eletronica/mks_gen_v1.4.blend igual à placa de Ricardo (foto de 2026-12-30): quatro TMC2208 V2.0 da MKS em X, Y, Z e E0 (E1 vazio), dissipadores pretos no X e no Y,
+"""eletronica/mks_gen_v1.4.blend igual à placa de Ricardo (foto de 2026-12-30): quatro TMC2208 V2.0 da MKS em X, Y, Z e E0 (E1 vazio), dissipadores pretos nos quatro (pedido de Ricardo; na foto só no X e no Y),
 letras "MKS Gen V1.4" como as da foto e os componentes pequenos (resistências, condensadores, LED, díodos, fusíveis).
 Uso: python mks_igual_a_foto.py mks_gen_v1.4.blend DejaVuSansMono.ttf LiberationSerif-Bold.ttf  (grava por cima do ficheiro indicado)"""
 import bpy, bmesh, sys, os, math, numpy as np
@@ -78,7 +78,7 @@ AL = float(os.environ.get('ALT', '9')); PRD = mat('Dissipador preto', (.012, .01
 for i in range(4):
     for j in range(5): a.cx(-4.5+2.5*i, -3+2.5*i, -4.5+2*j, -3.5+2*j, 1.6, AL, PRD)
 dis = a.malha('Dissipador preto 9x9')
-for e in 'XY': por(f'Dissipador preto | driver {e}', dis, (CX[e]+{'X': .5, 'Y': -.5}[e], 67.31, Z+T+.05))
+for e in CX: por(f'Dissipador preto | driver {e}', dis, (CX[e]+{'X': .5, 'Y': -.5}.get(e, 0), 67.31, Z+T+.05))
 # --- valores das bobinas
 t = M([PT, mat('Driver - textos', (.85, .85, .85))]); CL = t.m[1]
 t.txt('150', 44.1, 39.65, 6.83, 3.2, CL, q); t.txt('220', 19.6, 34., 6.83, 3.2, CL); por('Valores das bobinas', t.malha('Valores das bobinas'), (0, 0, 0))
@@ -111,6 +111,6 @@ for s in o.material_slots:
 b = M([EST, D.materials['Botão vermelho']]); b.cx(-3, 3, -3, 3, 0, 3.4, EST); b.cil(0, 0, 3.4, zt+.1, 1.7, b.m[1], 64); por('Botão RESET - corpo', b.malha('Botão RESET - corpo'), (cx, cy, 0))
 D.fonts.remove(fonte)
 t = D.texts['Anexo']; s = t.as_string().replace(' Os drivers não estão incluídos.', ''); t.clear()
-t.write(s.rstrip()+'\n\nPlaca igual à foto de Ricardo de 2026-12-30: quatro TMC2208 V2.0 da MKS (X, Y, Z e E0), lugar do E1 vazio, dissipadores pretos no X e no Y. Drivers e dissipadores feitos à mão pela foto; altura do dissipador (%g mm) estimada.\n' % AL); t.use_fake_user = True
+t.write(s.rstrip()+'\n\nPlaca igual à foto de Ricardo de 2026-12-30: quatro TMC2208 V2.0 da MKS (X, Y, Z e E0), lugar do E1 vazio. Dissipadores pretos nos quatro, a pedido de Ricardo (2027-01-01); na foto só o X e o Y os têm. Drivers e dissipadores feitos à mão pela foto; altura do dissipador (%g mm) estimada.\n' % AL); t.use_fake_user = True
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=F, compress=True)
