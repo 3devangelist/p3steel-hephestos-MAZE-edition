@@ -100,6 +100,13 @@ class K:                                        # construtor de um grupo de nós
             b = s.n('GeometryNodeMeshBevel', 'Orla arredondada'); s.L.new(g, b.inputs[0]); s.L.new(an.outputs[0], b.inputs['Selection']); b.inputs['Offset'].default_value = r; b.inputs['Segments'].default_value = 6; g = b.outputs[0]
         # plano (U,Z) -> peça: x=U, y=Z, z=V
         q = s.n('GeometryNodeFlipFaces'); s.L.new(s.tr(s.tr(g, (0., 0., v0)), r=(math.pi / 2, 0., 0.), sc=(1., 1., -1.), lab='Contorno ao alto'), q.inputs[0]); return q.outputs[0]
+    def planta(s, lab, pts, z0, z1):            # contorno visto de cima, em (U, V), puxado de z0 a z1
+        x = s.pontos([(*p, 0.) for p in pts]); l = s.n('GeometryNodeMeshToCurve'); s.L.new(x, l.inputs[0])
+        cy = s.n('GeometryNodeSetSplineCyclic'); s.L.new(l.outputs[0], cy.inputs[0]); cy.inputs['Cyclic'].default_value = True
+        fi = s.n('GeometryNodeFillCurve', lab); s.L.new(cy.outputs[0], fi.inputs[0]); fi.inputs['Mode'].default_value = 'N-gons'
+        ex = s.n('GeometryNodeExtrudeMesh', mode='FACES'); s.L.new(fi.outputs[0], ex.inputs[0]); ex.inputs['Individual'].default_value = False; ex.inputs['Offset'].default_value = (0., 0., 1.); ex.inputs['Offset Scale'].default_value = z1 - z0
+        ff = s.n('GeometryNodeFlipFaces'); s.L.new(fi.outputs[0], ff.inputs[0]); mg = s.n('GeometryNodeMergeByDistance'); s.L.new(s.junta(ex.outputs[0], ff.outputs[0]), mg.inputs[0]); mg.inputs['Distance'].default_value = .0005
+        return s.tr(mg.outputs[0], (0., 0., z0))
     def arruma(s):                              # posições: por colunas, dentro de cada secção
         x0 = 0; fr = [f for f in s.N if f.type == 'FRAME'] + [None]
         for f in fr:
@@ -129,7 +136,14 @@ def coluna(bib):
     def sob(r, z0, extra=()): return k.casco('Teto a 45°', [(*p, d + z0) for p in extra] + [(p[0] + 31.82, p[1] + 31.82, d + z0 - 45.) for p in extra], k.cone('', S, d + (z0 - 45.), d + z0, r + 45., r))
     teto = k.liga(ad, sob(6.75, -13.2), sob(6.75, -13.2, ((13.38, -8.51), (18.02, -13.14))))
     cava = k.boole('UNION', 'Cava do fuso', k.boole('INTERSECT', '', k.cil('', R12[0], -H - 2, 0., R12[1]), teto), k.cil('', R12[0], -H - 2, -42., R12[1]))
-    lig = k.boole('DIFFERENCE', 'Ligação com a cava', lig, cava)
+    lig = k.boole('DIFFERENCE', 'Ligação com a cava (original)', lig, cava)
+    # adaptada: um só perfil de alto a baixo. Parede no plano tangente ao furo da porca, a corda que esse mesmo furo arredonda, e a cava
+    pt = S[1] + I['Porca T8: furo do corpo (mm)'] * .5
+    curva = [(R12[0][0] + R12[1] * math.cos(a), R12[0][1] + R12[1] * math.sin(a)) for a in (math.radians(30. - q * 18.75 / 8) for q in range(9))]
+    rf = I['Porca T8: furo do corpo (mm)'] * .5; py = rf - I[PAR]; D2 = S[0] ** 2 + py * py      # ponto onde a parede, vinda da face de dentro, toca no círculo
+    rq = k.n('ShaderNodeMath', 'Comprimento da tangente', operation='SQRT'); k.put(D2 - rf * rf, rq.inputs[0]); rl = rf * X(k, rq.outputs[0])
+    toque = ((rl * py - rf * rf * S[0]) / D2 + S[0], (rf * rf * py + rl * S[0]) / D2 + S[1])
+    lig = k.liga(ad, k.planta('Perfil da coluna (adaptada)', [(0., 0.), (0., pt - I[PAR]), toque] + curva + [(18.2, -17.2), (30., -17.), (30., 0.)], -H, 0.), lig)
     k.secao('Abas do aperto (Bear)')
     hull = lambda lab, L: k.casco(lab, [ap(*p) for p in L])
     cab = [(4, 0, -27.1), (4, 0, -H), (10.9, 0, -H), (19.15, 0, -49.75), (19.15, 0, -42.25), (4, 5.2, -27.1), (4, 5.2, -H), (10.9, 5.2, -H), (19.15, 5.2, -49.75), (19.15, 5.2, -42.25), (4, 7, -29.22), (4, 7, -H), (8.77, 7, -H), (17.64, 7, -49.13), (17.64, 7, -42.87)]
@@ -159,17 +173,18 @@ def coluna(bib):
     k.secao('Casa da porca do Z (Bear)')
     casa = k.cil('Casa da porca', S, -alt, 0., 12.5)
     bico = k.casco('Ressalto da porca M3 (original)', [(.49, -20.88, -13.5), (.49, -23.06, -13.5), (3.46, -26.03, -13.5), (5.64, -26.03, -13.5), (.49, -23.06, -10.5), (3.46, -26.03, -10.5), (.49, -20.88, -7.83), (5.64, -26.03, -7.83)])
-    casa = k.boole('DIFFERENCE', 'Casa furada', k.liga(ad, casa, k.boole('UNION', '', casa, bico)), k.cil('', S, -20., 1., k_r(k, f, I)))
+    def disco(lab, z0, z1, r): return k.casco(lab, [(0., -8., z) for z in (z0, z1)], k.cil('', S, z0, z1, r))      # anel que sai da face de dentro em tangente
+    casa = k.boole('DIFFERENCE', 'Casa furada', k.liga(ad, disco('Casa da porca (adaptada)', -alt, 0., 12.5), k.boole('UNION', '', casa, bico)), k.cil('', S, -20., 1., k_r(k, f, I)))
     abas = k.casco('Parede da porca M3 (original)', [(u, v, z) for (u, v), zs in (((9.29, -21.37), (-13.5, -10.16)), ((8.98, -20.24), (-13.5, -10.5)), ((6.29, -17.54), (-13.5, -10.5)), ((5.15, -17.23), (-13.5, -10.16)), ((6., -20.5), (-13.5, -9.5))) for z in zs])
     k.saida('Soma', k.boole('UNION', 'Coluna', manga, fora, lig, cb, pb, rb, cc, cima))
-    casa = k.boole('UNION', 'Encosto da casa à face de dentro', casa, k.caixa('', (0., 3.), (-10.157, -8.), (-alt, 0.)))
-    # apoio de revolução: perfil da borda da casa até ao fuso, rodado desde a parede de trás (150° à volta do fuso) para a frente
-    ha = I['Apoio da porca T8: altura (mm)']; ca = I['Apoio da porca T8: chanfro (mm)']; fim = (I['Apoio da porca T8: ângulo (°)'] + 150.) * (math.pi / 180.)
+    # apoio de revolução à volta do fuso, desenhado por Ricardo: começa atrás e acaba à frente num chanfro que sobe até ao anel
+    ha = I['Apoio da porca T8: altura (mm)']; gr = math.pi / 180.; ini = I['Apoio da porca T8: início (°)'] * gr; fim = ini + I['Apoio da porca T8: ângulo (°)'] * gr
+    tg = k.n('ShaderNodeMath', 'Tangente da inclinação', operation='TANGENT'); k.put(I['Apoio da porca T8: inclinação do chanfro (°)'] * gr, tg.inputs[0]); ct = X(k, 1.) / X(k, tg.outputs[0])
     def em(pts, ang): return k.tr(k.casco('', pts), (*S, 0.), (0., 0., ang))
     meia = [(u, v, z) for u in (-20., 20.) for v in (0., 20.) for z in (-60., 1.)]         # tudo o que fica para lá de um plano que passa no eixo
-    canto = [(u, v, -alt - ha + z) for u in (-20., 20.) for v, z in ((1., -1.), (1., ca + 1.), (-ca - 1., -1.))]
-    apoio = k.boole('DIFFERENCE', 'Apoio de revolução (adaptada)', k.boole('UNION', 'Perfil rodado, encostado à parede', k.cil('Perfil rodado', S, -alt - ha, .01 - alt, 12.5), k.caixa('', (0., 3.), (-10.157, -8.), (-alt - ha, .01 - alt))), em(meia, fim), em(meia, math.radians(100. + 180.)), em(canto, fim), k.caixa('À face de dentro', (-5., 0.), (-40., 5.), (-60., 1.)))
-    k.saida('Casa', k.liga(ad, k.boole('UNION', '', casa, apoio), k.boole('UNION', '', casa, abas)))
+    canto = [(u, v, z) for u in (-20., 20.) for v, z in ((ct, 1. - alt), (-(ha + 1.) * ct, -alt - ha - 1.), (20., 1. - alt), (20., -alt - ha - 1.))]
+    apoio = k.boole('DIFFERENCE', 'Apoio de revolução (adaptada)', disco('Revolução completa', -alt - ha, .01 - alt, I['Apoio da porca T8: raio (mm)']), em(meia, fim), em(meia, ini + math.pi), em(canto, fim))
+    k.saida('Casa', k.liga(ad, k.boole('UNION', '', casa, apoio), k.boole('UNION', '', casa, abas, k.caixa('Encosto da casa à face de dentro (original)', (0., 3.), (-10.157, -8.), (-alt, 0.)))))
     k.secao('Furo do rolamento'); r = I['Rolamento: diâmetro do furo (mm)'] / 2
     fr = k.cil('Furo do rolamento', B, -H - 1, 1., r)
     bat = k.boole('DIFFERENCE', 'Batentes entre os dois LM8UU (original)', fr, k.tr(k.caixa('', (6.0, 12.), (-8., 8.), (-33.8, -24.7)), (*B, 0.), (0., 0., math.radians(35))), k.caixa('', (B[0] - 12., B[0] - 6.003), (-23., -7.), (-33.8, -24.7)))
@@ -212,7 +227,8 @@ MED_COL = [
  ('Rolamento: diâmetro do furo (mm)', 15.13, 'O da Bear. Na adaptada leva um LM8LUU; na original, dois LM8UU'), ('Batente: altura (mm)', 6.42, 'Só na adaptada: fundo onde o rolamento comprido encosta'), ('Batente: diâmetro interior (mm)', 11.0, 'Só na adaptada'),
  ('Porca T8: altura da casa (mm)', 8.0, 'Só na adaptada: plástico que agarra os Bossard 3x10. Na Bear são 13,5'), ('Porca T8: furo do corpo (mm)', 10.5, 'Só na adaptada: passam o corpo da porca T8 e o fuso'),
  ('Porca T8: entre parafusos (mm)', 18.0, 'Só na adaptada: porca da Ender 3'), ('Porca T8: furo da rosca (mm)', 2.0, 'Só na adaptada: Bossard BN 2043 de 3 mm, direto no plástico'), ('Porca T8: fundo do furo (mm)', 9.0, 'Só na adaptada'), ('Filete na boca dos furos Bossard (mm)', 1.0, 'Só na adaptada')]
-MED_COL += [('Apoio da porca T8: ângulo (°)', 30.0, 'Só na adaptada: quanto o perfil roda à volta do fuso, da parede para a frente'), ('Apoio da porca T8: altura (mm)', 8.0, 'Só na adaptada: altura do perfil por baixo da casa. O dobro dos 4 mm da Bear'), ('Apoio da porca T8: chanfro (mm)', 4.0, 'Só na adaptada: chanfro a 45° na aresta de baixo onde a rotação acaba')]
+PAR = 'Parede do fuso: mais grossa na face de dentro (mm)'; PAR_IDLER = 1.675      # no x_end_idler a parede de fora guarda os 3,3 mm da Bear à volta do encaixe do esticador
+MED_COL += [(PAR, 0.0, 'Só na adaptada: inclina a parede, que continua tangente ao furo da porca'), ('Apoio da porca T8: início (°)', 90.0, 'Só na adaptada: onde a revolução começa, atrás do fuso. 90 é para trás, 180 é para a face de dentro'), ('Apoio da porca T8: ângulo (°)', 125.0, 'Só na adaptada: quanto roda à volta do fuso, para a frente'), ('Apoio da porca T8: altura (mm)', 8.3, 'Só na adaptada: altura do perfil por baixo do anel'), ('Apoio da porca T8: raio (mm)', 12.5, 'Só na adaptada: raio de fora; o de dentro é o furo da porca'), ('Apoio da porca T8: inclinação do chanfro (°)', 45.0, 'Só na adaptada: o chanfro vai da face de baixo do apoio até ao anel; 90 tira-o')]
 MED_COL.append(('Aperto: porca M3 entre faces, com folga (mm)', 5.7, 'Só na adaptada. Na Bear são 5,37, e a porca entra à força'))
 MED_VAR = [('Varões: diâmetro do furo (mm)', 8.154, ''), ('Varões: entre centros (mm)', 45.0, ''), ('Varões: fundo do furo na adaptada (mm)', None, 'Os varões desta máquina são mais compridos do que os da Prusa'), ('Fendas de reforço', True, 'Fendas de 0,1 mm da Bear, por dentro, que obrigam o programa de corte a pôr mais paredes; não se veem')]
 
@@ -221,7 +237,7 @@ def comum(k, col, fundo, extra):
     def entra(t, L):
         k.novo_painel(t)
         for nome, v, d in L: v = fundo if v is None else v; I[nome] = k.ent(nome, v, 'NodeSocketBool' if isinstance(v, bool) else 'NodeSocketFloat', d)
-    entra('Rolamento e porca do Z', MED_COL); entra('Varões do X', MED_VAR)
+    entra('Rolamento e porca do Z', [(n, PAR_IDLER if n == PAR and k.g.name.startswith('x_end_idler') else v, t) for n, v, t in MED_COL]); entra('Varões do X', MED_VAR)
     for t, L in extra: entra(t, L)
     k.novo_painel('Material'); I['mat'] = k.ent('Material', None, 'NodeSocketMaterial'); k.painel = None
     k.secao('Coluna do Z (igual nas duas pontas)'); c = k.grupo(col, 'Coluna do Z', **{n: I[n] for n, *_ in [AD] + MED_COL}, Material=I['mat'])
@@ -248,7 +264,7 @@ def motor(col):
     k = K('x_end_motor'); I, ad, f, soma, casa, corta = comum(k, col, 39.825, [])
     d = I['d']; A, C = [soma], [corta]; V = lambda L, v: [(u, v, z) for u, z in L]; k.secao('Corpo (Bear)')
     A.append(k.caixa('Bloco dos varões', (0, 39.433), (-8.5, 7.5), (-H, 0)))
-    A.append(k.casco('Parede de trás', V([(6.985, -56), (39.433, -56), (6.985, 0), (39.433, 0)], -9.5) + V([(5.985, -57), (39.433, -57), (5.985, 0), (39.433, 0)], -8.5)))
+    A.append(k.liga(ad, None, k.casco('Parede de trás (original)', V([(6.985, -56), (39.433, -56), (6.985, 0), (39.433, 0)], -9.5) + V([(5.985, -57), (39.433, -57), (5.985, 0), (39.433, 0)], -8.5))))
     apoio = [k.casco('Parede por baixo da casa da porca', [(u, v, d + z if z else 0.) for u, v, z in ((1.5, -9.5, -16.5), (6.985, -9.5, -21.985), (8, -9.5, -21.985), (8, -9.5, 0), (1.5, -9.5, 0), (1.08, -8.5, -17.5), (5.985, -8.5, -22.405), (8, -8.5, -22.405), (8, -8.5, 0), (1.08, -8.5, 0))]),
              k.casco('Apoio a 45° da casa da porca', [(u, v, d + z) for u, v, z, _, _ in ((0, -8.5, -16.09, 0, 1), (.3, -8.5, -16.8, 0, 1), (1, -8.5, -17.5, 0, 1), (7.6, -8.5, -17.5, 0, 1), (0, -11.09, -13.5, 1, 0), (.3, -11.8, -13.5, 1, 0), (1, -12.5, -13.5, 1, 0), (7.6, -12.5, -13.5, 1, 0), (0, -8.5, -13.4, 0, 0), (7.6, -8.5, -13.4, 0, 0))])]
     A.append(k.liga(ad, None, k.boole('DIFFERENCE', 'Apoio da casa da porca (original)', k.boole('UNION', '', *apoio), k.boole('DIFFERENCE', '', k.cil('', S, -30., 1., k_r(k, f, I)), k.caixa('', (-5., 30.), (-9.5, 5.), (-40., 2.))))))
@@ -292,14 +308,14 @@ def idler(col):
     k = K('x_end_idler'); I, ad, f, soma, casa, corta = comum(k, col, 41.0, [('Esticador da correia, na adaptada', [('Face da frente puxada para fora (mm)', 1.8, 'O nosso esticador é mais largo. Na Bear é zero')])])
     d = I['d']; x = f * I['Face da frente puxada para fora (mm)']; y = f * (I['Face da frente puxada para fora (mm)'] + .3); A, C = [soma], [corta]; k.secao('Corpo (Bear)')
     A.append(k.casco('Bloco', [(0, 9.5, 0), (31.44, 9.5, 0), (37.44, 9.5, -7.35), (37.44, 9.5, -50.65), (33.07, 9.5, -56), (0, 9.5, -56), (0, 7.5, -H), (33.44, 7.5, -H), (39.433, 7.5, -7.35), (39.433, 7.5, -50.65), (39.433, 1.5, 0), (39.433, 1.5, -H), (0, -5, 0), (0, -5, -H), (39.433, -5, 0), (39.433, -5, -H)]))
-    A.append(k.casco('Parede de trás', [(u, v, z) for u in (0, 39.433) for v, z in ((-4, 0), (-9.5, 0), (-9.5, -56), (-7.5, -H), (-4, -H))]))
-    # parede mais grossa ao lado do fuso, com o alívio redondo à volta dele
+    A.append(k.liga(ad, None, k.casco('Parede de trás (original)', [(u, v, z) for u in (0, 39.433) for v, z in ((-4, 0), (-9.5, 0), (-9.5, -56), (-7.5, -H), (-4, -H))])))
+    # original: parede mais grossa ao lado do fuso, com o alívio redondo à volta dele. Na adaptada a parede vem toda do perfil da coluna
     faixa = k.casco('Parede mais grossa', [(0, -9, -47.6), (0, -9.5, -47.6), (16, -9.5, -47.6), (1.925, -11.425, -44.27), (16, -11.425, -44.27), (0, -9, d - 13.6 + .8 * f), (0, -9.5, d - 13.6 + .8 * f), (1.925, -11.425, d - 13.6 + .8 * f), (16, -11.425, d - 13.6 + .8 * f), (16, -9, d - 13.6 + .8 * f), (16, -9, -47.6)])
     remate = k.casco('Apoio a 45° da casa da porca', [(u, v, d + z) for u, v, z, _, _ in ((0, -9.5, -15.09, 0, 1), (.3, -9.8, -15.5, 0, 1), (1., -10.5, -15.5, 0, 1), (1.925, -11.425, -14.58, 0, 1), (9, -11.425, -14.58, 0, 1), (0, -11.09, -13.5, 1, 0), (.3, -11.8, -13.5, 1, 0), (1., -12.5, -13.5, 1, 0), (9, -12.5, -13.5, 1, 0), (0, -9, -13.4, 0, 0), (9, -9, -13.4, 0, 0))])
     al = [k.cil('Alívio do fuso', S, -50., 1., 5.0), k.casco('Alívio do fuso', [(11.525, -16, z) for z in (-50., 1.)] + [(11.525 + 6 * math.cos(a), -16 + 6 * math.sin(a), z) for a in (math.radians(q * 5.625) for q in range(17)) for z in (-50., 1.)]),
           k.boole('DIFFERENCE', 'Canto de 1,5 mm', k.casco('', prisma(((8.029, -11.425), (7.464, -11.425), (8.405, -11.094), (7.464, -11.6), (8.5, -11.6)), (-50., 1.))), k.cil('', (7.464, -9.925), -51., 2., 1.5))]
     remate = k.boole('DIFFERENCE', 'Apoio com o furo da porca', remate, k.cil('', S, -30., 1., k_r(k, f, I)))
-    A.append(k.boole('DIFFERENCE', 'Parede com o alívio do fuso', k.boole('UNION', '', faixa, k.liga(ad, None, remate)), *al)); A[0] = k.boole('DIFFERENCE', 'Coluna com o alívio do fuso', A[0], k.boole('INTERSECT', '', al[1], k.caixa('', (11., 14.5), (-12., -9.5), (-47.6, d + (-14.)))))
+    A.append(k.liga(ad, None, k.boole('DIFFERENCE', 'Parede com o alívio do fuso (original)', k.boole('UNION', '', faixa, remate), *al))); A[0] = k.liga(ad, soma, k.boole('DIFFERENCE', 'Coluna com o alívio do fuso (original)', A[0], k.boole('INTERSECT', '', al[1], k.caixa('', (11., 14.5), (-12., -9.5), (-47.6, d + (-14.))))))
     vb, vt = 9.5, 11.425 + x; zz = (1.925 + x) * 1.7295
     A.append(k.casco('Painel da frente', [(0, 9.3, -9.2), (0, 9.3, -47.6), (24.6, vb, -9.2), (24.6, vb, -47.6), (0, vb, -9.2), (0, vb, -47.6), (0, vb + x, -9.2 - x * 1.7295), (0, vb + x, -47.6 + x * 1.7295), (1.925, vt, -9.2 - zz), (1.925, vt, -47.6 + zz), (24.6 - zz, vt, -9.2 - zz), (24.6 - zz, vt, -47.6 + zz)]))
     C += varoes(k, I, ad, 27.25); k.secao('Ponta dos varões (Bear)'); pf = []
@@ -327,10 +343,10 @@ def peca(nome, g, mat):
     for i in g.interface.items_tree:
         if i.item_type == 'SOCKET' and i.in_out == 'INPUT': getattr(m.properties.inputs, i.identifier).value = mat if i.name == 'Material' else i.default_value
     o.update_tag(); bpy.context.view_layer.update(); return o
-NOTA = {'x_end_motor': '- Sem o pé de 4 mm com os dois furos do fim de curso, que não se usa; a face de baixo fica a 58 mm do topo.\n- Furos dos varões do X 6,5 mm mais fundos.\n', 'x_end_idler': '- Face da frente e encaixe do esticador 1,8 mm e 2,1 mm mais para fora, para o nosso esticador.\n- Furos dos varões do X abertos até à face de fora.\n'}
+NOTA = {'x_end_motor': '- Parede ao lado do fuso lisa e tangente ao furo da porca T8, que continua a direito de alto a baixo. Parede e cava são um só perfil; na Bear há um degrau de 1 mm.\n- Sem o pé de 4 mm com os dois furos do fim de curso, que não se usa; a face de baixo fica a 58 mm do topo.\n- Furos dos varões do X 6,5 mm mais fundos.\n', 'x_end_idler': '- Parede ao lado do fuso num só plano, tangente ao furo da porca T8, que continua a direito de alto a baixo. Parede e cava são um só perfil.\n- Face da frente e encaixe do esticador 1,8 mm e 2,1 mm mais para fora, para o nosso esticador.\n- Furos dos varões do X abertos até à face de fora.\n'}
 def limites(g):         # até onde se pode arrastar cada medida do apoio
     for i in g.interface.items_tree:
-        if i.item_type == 'SOCKET' and i.name.startswith('Apoio da porca T8'): i.min_value = .1; i.max_value = 120. if 'ângulo' in i.name else 30.
+        if i.item_type == 'SOCKET' and i.name.startswith('Apoio da porca T8'): i.min_value = 5. if 'inclinação' in i.name else .1; i.max_value = 90. if 'inclinação' in i.name else 179. if '°' in i.name else 30.
 def anexo(n): return f"""{n}, copiado da Bear e adaptado à P3Steel (1 de janeiro de 2027)
 
 Peça do eixo X. Ligar a coleção "{n}", com o Empty na origem: está em coordenadas da máquina.
@@ -341,7 +357,7 @@ Origem: x_end da BearExxa, versão MK2.5S, de Grégoire Saunier (github.com/greg
 
 O que muda na adaptada:
 - Casa da porca do Z com 8 mm em vez de 13,5; furo de 10,5 mm e dois Bossard BN 2043 3x10 para a porca T8 da Ender 3, em vez da porca da Prusa com M3.
-- Apoio por baixo da casa da porca com 8 mm em vez de 4, feito em revolução: o perfil roda 30° à volta do fuso, da parede para a frente, e a aresta onde acaba leva um chanfro de 4 mm. Ângulo, altura e chanfro são entradas.
+- Apoio por baixo da casa da porca, em revolução à volta do fuso (desenho de Ricardo): começa atrás do fuso, acaba à frente num chanfro que sobe até ao anel, e deixa livres os furos dos varões. Início, ângulo, altura, raio e inclinação do chanfro são entradas.
 - Aba de cima do aperto igual à de baixo, porque a casa da porca ficou mais baixa.
 - Cavidade das porcas M3 do aperto com 5,7 mm entre faces em vez de 5,37, para a porca entrar sem forçar.
 - Um rolamento LM8LUU com batente em baixo, em vez de dois LM8UU com batentes a meio.
