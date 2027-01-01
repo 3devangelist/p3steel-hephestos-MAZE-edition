@@ -1,6 +1,6 @@
 """Baixo-relevo de hexágonos, 1 mm com paredes a 45°, como na tampa dos 230 V (Ricardo, 2027-01-01, 22:24 e 22:25): suporte do fim de curso Z, suporte do fim de curso Y e tampo da pinça do cabo da cama.
 Os cortes ficam na malha do próprio objeto e o modificador subtrai-os; a entrada "Relevo de hexágonos" liga-os e desliga-os. Se a forma da peça mudar, correr outra vez: os cortes calculam-se pela face.
-Uso: python relevo_hexagonos.py PASTA_BLENDER   (precisa de shapely; grava as três peças)"""
+Uso: python relevo_hexagonos.py PASTA_BLENDER [parte do nome da peça]   (precisa de shapely; grava as três peças)"""
 import bpy, bmesh, sys, os, math
 from mathutils import Vector
 from shapely.geometry import Polygon
@@ -11,7 +11,7 @@ d30 = math.hypot(-142.63 + 166.35, 335.66 - 321.97); a30 = math.atan2(335.66 - 3
 # ficheiro, objeto, eixos da face (u, v, normal), altura da face, passo, direção da fila, centro de um hexágono
 PECAS = (('fim_de_curso_z/suporte_fim_de_curso_z', 'Suporte do fim de curso Z', (0, 2, 1), 10., d30 / 2, a30, (-166.35, 321.97)),      # os dois furos ao centro de um hexágono cheio
          ('fins_de_curso/suporte_fim_de_curso_y', 'Suporte do fim de curso Y (lado direito)', (0, 1, 2), 8.9, 6.24, math.pi / 2, (119.18 + 6.24 * math.sqrt(3) / 4, 9.7 + 2.72)),          # duas filas à largura da face
-         ('eixo_y/pinca_cama_abracadeira', 'Pinça do cabo da cama - Abraçadeira', (0, 1, 2), 66.2, 6.8, 0., (-47., 86. + 6.8 * math.sqrt(3) / 4)))
+         ('eixo_y/pinca_cama_abracadeira', 'Pinça do cabo da cama - Abraçadeira', (0, 1, 2), 66.2, 6.1, 0., (-47. - 3.05, 82.6)))
 def convexo(q):
     """maior pedaço convexo: corta por retas que passam nos cantos reentrantes"""
     for _ in range(12):
@@ -30,6 +30,7 @@ def convexo(q):
         q = melhor[1]
     return q.convex_hull
 for f, n, (iu, iv, iw), h, HP, ang, (u0, v0) in PECAS:
+    if len(sys.argv) > 2 and sys.argv[2] not in f: continue
     bpy.ops.wm.open_mainfile(filepath=R + f + '.blend'); D = bpy.data; o = D.objects[n]; m = o.modifiers[0]; g = m.node_group; L = g.links; N = g.nodes
     ent = next((i for i in g.interface.items_tree if i.name == 'Relevo de hexágonos'), None); SK = None
     if ent: getattr(m.properties.inputs, ent.identifier).value = False; o.data.update(); o.update_tag(); bpy.context.view_layer.update()
