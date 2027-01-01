@@ -18,7 +18,7 @@ Abre **`P3Steel_montagem.blend`** (Blender 5.3). Liga todos os outros ficheiros,
 | `fim_de_curso_z.blend` | Fim de curso do Z, atrás da máquina, preso ao recorte de cima da chapa principal, do lado esquerdo; toca-lhe o motor do X. Está na mesma coleção da doca |
 | `ecra_e_caixa.blend` | Ecrã e placa da mesa |
 | `biblioteca.blend` | Materiais comuns e parafusos M3 e M4. A cor das peças impressas muda-se aqui. O `Fuso do rasgo`, que prende os suportes das fontes, a tampa dos 230 V e a caixa da MKS à chapa, também está aqui: muda-se uma vez e muda em todos. |
-| `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. As duas máquinas estão lado a lado na montagem: a dourada com a MKS e a LRS-350-24, a preta com a SKR, a fonte da Anet e polias de 16 dentes. |
+| `eletronica/` | Placas (MKS Gen V1.4, SKR E3-DIP, RAMPS 1.4), fontes e tomada de 230 V. As duas máquinas estão lado a lado na montagem: a dourada com a MKS e a LRS-350-24, a preta com a SKR, outra LRS-350-24 e polias de 16 dentes. A fonte da Anet fica nas opções guardadas. |
 | `hdri/` | Imagem de ambiente que ilumina a montagem |
 | `extrusor/` | Interior do extrusor Bondtech |
 
