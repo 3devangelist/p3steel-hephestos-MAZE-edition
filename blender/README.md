@@ -45,7 +45,7 @@ Cada furo de 2 mm onde um parafuso Bossard rosca no plástico leva um filete de 
 - **Turbina de camada (BQ Hephestos, 50x50x15):** alinhada pelo furo do suporte DissEd. Já não toca na ventoinha do hotend nem na tampa; sobra um toque de 8 mm³ na conduta da Prusa. Os dois parafusos Bossard dela já estão no modelo; no de cima há só 4 mm de plástico.
 - **Suporte da fonte da Anet:** o entre-eixos dos furos (86 x 126 mm) vem de um STL. Confirmar na fonte real antes de imprimir.
 - **Suporte da fonte LRS-350-24:** há duas versões em `suporte_fonte_lrs350.blend`, a de chapa e a em moldura, mais próxima do suporte original. Falta escolher.
-- **Caixa da MKS, versão 1.3:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
+- **Caixa da MKS, versão 1.4:** falta imprimir e testar. Os furos do MOSFET (63,8 x 38 mm) foram estimados numa foto; medir e corrigir no modificador da Base.
 - **Tampa dos 230 V:** falta imprimir e testar. Confirmar na fonte da Anet a posição e a rosca do furo M3, e as ligações da tomada com o multímetro, com a ficha fora da tomada.
 - **Correia do Y paralela:** falta imprimir e testar o suporte do rolo e o tensor com a ponte à frente. Os suportes metálicos do rolo estão escondidos em `eixo_y.blend`.
 - **Fins de curso do X, do Y e do Z:** as medidas da placa vermelha vêm do modelo da Hephestos; confirmar na placa real, incluindo a altura a que a alavanca dispara, antes de imprimir os suportes.
