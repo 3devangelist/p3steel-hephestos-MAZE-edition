@@ -21,7 +21,7 @@ class Nos:
         s.ob = ob; g = s.g = bpy.data.node_groups.new(nome, 'GeometryNodeTree'); g.is_modifier = True; s.nome = nome; s.K = g.links.new
         g.interface.new_socket('Peça', in_out='OUTPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('Peça', in_out='INPUT', socket_type='NodeSocketGeometry')
         q = g.interface.new_socket('Ligado', in_out='INPUT', socket_type='NodeSocketBool'); q.default_value = True; q.description = 'Desligado, a peça volta ao que era'
-        s.inp = {}; s.gi = s.n('NodeGroupInput'); s.m = ob.matrix_world.inverted() if maquina else None; s.mais = []; s.menos = []
+        s.inp = {}; s.gi = s.n('NodeGroupInput'); s.m = ob.matrix_world.inverted() if maquina else None; s.mais = []; s.menos = []; s.depois = []
     def n(s, t, **k):
         x = s.g.nodes.new(t)
         for a, v in k.items(): setattr(x, a, v)
@@ -61,6 +61,7 @@ class Nos:
         w = s.gi.outputs['Peça']
         if s.mais: w = s.boo('UNION', w, s.local(s.mais), 'Encher')
         if s.menos: w = s.boo('DIFFERENCE', w, s.local(s.menos), 'Abrir')
+        if s.depois: w = s.boo('UNION', w, s.local(s.depois), 'Encher no fim')
         sm = s.n('GeometryNodeSetMaterial'); s.K(w, sm.inputs[0]); sm.inputs['Material'].default_value = next(m for m in s.ob.data.materials if m and m.name.startswith('PEÇAS IMPRESSAS')) if any(m and m.name.startswith('PEÇAS IMPRESSAS') for m in s.ob.data.materials) else bpy.data.materials['PEÇAS IMPRESSAS']
         sw = s.n('GeometryNodeSwitch', input_type='GEOMETRY'); s.K(s.gi.outputs['Ligado'], sw.inputs[0]); s.K(s.gi.outputs['Peça'], sw.inputs[1]); s.K(sm.outputs[0], sw.inputs[2]); o = s.n('NodeGroupOutput'); s.K(sw.outputs[0], o.inputs[0])
         for i, n in enumerate(s.g.nodes): n.location = (i // 14 * 220, -(i % 14) * 170)
@@ -88,6 +89,10 @@ q.mais += [q.caixa((X0, YF, 250.), (-22.1, YB, ZT - CH), 'Lado esquerdo da chapa
            q.caixa((X0, YF, 230.), (-22.2, -23.6, 250.5), 'Lado esquerdo'), q.caixa((X0, -23.8, 227.5), (-22.8, -22.5, 250.5), 'Lado esquerdo, junto ao rolamento'), q.caixa((X0, -26., 227.5), (-22.2, -23.6, 231.), 'Lado esquerdo, junto aos cabos'), q.caixa((26.6, YF, 218.7), (X1, -22.9, 251.2), 'Lado direito'), q.caixa((27., -23.5, 250.), (X1, YB, 251.2), 'Lado direito, em cima'),
            q.casco([(x, YB - .3, 250.2) for x in (X0, X1)] + [(x, y, ZC) for x in (X0, X1) for y in (YB, YB - .3)] + [(X0, YR, 250.2), (X0 + 6, YR, ZR), (X1 - 6, YR, ZR), (X1, YR, 250.2)], 'Chanfro grande das costas')]
 q.menos += [q.prisma(X0 - 2, X1 + 2, [(YB, ZC), (YR, ZR), (YR + 5, ZR), (YR + 5, ZT + 4), (YB, ZT + 4)], 'Placa que sobressaía'), q.cil((2.676, -24.05, 267.728), Y, 0, 9, 3.1, 'Cabeça do parafuso do BMG')]
+# 10:47: por baixo, as três arestas do corpo (rampa, face do braço, rampa) descem num só chanfro até à aresta Y -22,4 Z 185 do carro
+q.menos.append(q.prisma(-17., 21., [(-29.7, 189.925), (-22.4, 185.), (-22.4, 180.), (-29.7, 180.)], 'Chanfro por baixo'))
+for xa, xb, zb, xc in ((-9.9, -15.4, 186.33, -13.6), (17.1, 19.6, 187.97, 17.8)):
+    q.depois.append(q.casco([(xa, YF, 189.25), (xa, YF, 191.), (xb, YF, zb), (xb, YF, 191.), (xc, -22.4, 185.), (xc, -22.4, 187.2), (xb, -23.5, 187.5), (xb, -23.5, 189.)], 'Canto do chanfro por baixo'))
 q.fecha()
 q = Nos(o, NM); q.furos()
 for n, x, z, y in (('em baixo, esquerda', -7.449, 212.572, -20.4), ('em baixo, direita', 12.553, 212.572, -20.4), ('em cima, esquerda', -16.449, 281.271, -20.9), ('em cima, direita', 23.76, 281.271, -20.9)):
@@ -121,7 +126,8 @@ q = Nos(o, NF); YO = -34.75
 q.mais += [q.prisma(X0, -22.3, [(YF, 232.6), (YF, 275.27), (-40.56, 275.27), (-38.75, 272.6), (-38.75, 232.6)], 'Lado esquerdo'), q.prisma(X0, -22.3, [(YF, 275.), (YF, ZT - CH), (YO, ZT - CH), (YO, 275.)], 'Orelha esquerda, lado'),
            q.casco([(x, y, z) for y in (YF, YO) for x, z in ((X0, ZT - CH), (X0, 283.1), (-22.3, 283.1), (-18.3, 287.1), (-18.3, ZT), (X0 + CH, ZT))], 'Orelha esquerda, chanfro'), q.caixa((-19., YO, 286.9), (-11., YF, ZT), 'Orelha esquerda, topo'),
            q.casco([(x, y, z) for y in (YF, -35.2) for x, z in ((27.6, 224.26), (27.795, 224.26), (X1, 224.56), (X1, 262.), (27.6, 262.))], 'Lado direito'), q.prisma(27.6, X1, [(YF, 261.45), (YF, ZT - CH), (-43.65, ZT - CH), (-43.65, 261.45)], 'Orelha direita, lado'),
-           q.casco([(x, y, z) for y in (YF, -43.65) for x, z in ((X1, ZT - CH), (X1, 283.1), (27.6, 283.1), (23.6, 287.1), (23.6, ZT), (X1 - CH, ZT))], 'Orelha direita, chanfro'), q.caixa((18.55, -43.65, 286.9), (24., YF, ZT), 'Orelha direita, topo')]
+           q.casco([(x, y, z) for y in (YF, -43.65) for x, z in ((X1, ZT - CH), (X1, 283.1), (27.6, 283.1), (23.6, 287.1), (23.6, ZT), (X1 - CH, ZT))], 'Orelha direita, chanfro'), q.caixa((18.55, -43.65, 286.9), (24., YF, ZT), 'Orelha direita, topo'),
+           q.casco([(x, y, z) for y in (YF, -38.4) for x, z in ((-9.9, 189.25), (17.1, 189.25), (17.1, 190.), (-9.9, 190.), (-7., 191.), (14.6, 191.))], 'Braço por baixo, sem degraus')]      # 10:45: a face de baixo vai de uma rampa à outra
 q.fecha(o.modifiers.find('Material de impressão'))
 q = Nos(o, NM); q.furos(); HF = -19.95
 q.mais += [q.cil((2.676, -35.2, 267.728), Y, 0, 4.1, 3.62, 'Porca do BMG'), q.cil((2.676, -35.2, 267.728), Y, 0, .6, 4.3, 'Boca da porca do BMG'), q.cil((-18.362, -28.7, 234.757), mY, 0, 10.3, 3.5, 'Porca da tampa')]
