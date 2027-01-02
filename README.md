@@ -8,7 +8,7 @@ Impressora 3D P3Steel, com a Prusa i3 Hephestos da BQ como ponto de partida.
 |---|---|
 | `blender/` | O modelo da máquina, dividido em módulos. Abre-se `P3Steel_montagem.blend`; a lista está em [`blender/README.md`](blender/README.md). |
 | `scripts/` | Scripts do Blender já usados no extrusor; ver [`scripts/README.md`](scripts/README.md). |
-| `export/` | Os STL prontos a imprimir, por máquina, com a lista e a posição na mesa. |
+| `export/` | Os 3MF prontos a imprimir, para o OrcaSlicer, por máquina, com a lista e a posição na mesa. |
 | `hephestos/` | Ficheiros originais da BQ (STL, STEP, FreeCAD, OpenSCAD), só com a licença acrescentada, para servirem de referência. |
 | `config/` | A configuração do Marlin, com uma pasta por impressora: `ramps/` e `skr/`. A impressora escolhe-se em `impressora.h`. |
 | `firmware/` | Marlin 2.1.3 completo. Lê a configuração da pasta `config/`. |
