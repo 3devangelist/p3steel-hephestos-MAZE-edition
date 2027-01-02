@@ -75,7 +75,7 @@ def vistas():
     for s in D.screens:
         for a in s.areas:
             for v in a.spaces:
-                if v.type == 'VIEW_3D': v.clip_start, v.clip_end, v.lens = 100, 1e6, 50
+                if v.type == 'VIEW_3D': v.clip_start, v.clip_end, v.lens = 10, 1e6, 50
 def grava(f):
     for o in D.objects:
         if '_w' in o.keys() and not o.library: del o['_w']

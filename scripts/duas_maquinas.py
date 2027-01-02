@@ -94,7 +94,7 @@ def faz():
     opc.hide_viewport = opc.hide_render = True
     # câmara para as duas
     if 'Câmara - duas máquinas' not in O:
-        k = D.cameras.new('Câmara - duas máquinas'); k.lens = 50; k.clip_start, k.clip_end = 100, 1000000
+        k = D.cameras.new('Câmara - duas máquinas'); k.lens = 50; k.clip_start, k.clip_end = 10, 1000000
         o = O.new('Câmara - duas máquinas', k); o.location = (DX/2 + 420, -1900, 820); o.rotation_euler = (Vector((DX/2, -20, 165)) - o.location).to_track_quat('-Z', 'Y').to_euler(); C['CENA (câmara)'].objects.link(o)
     t = D.texts['Anexo']; t.use_fake_user = True
     t.write(f"""

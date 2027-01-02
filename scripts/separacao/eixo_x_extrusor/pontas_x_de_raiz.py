@@ -272,7 +272,7 @@ if __name__ == '__main__':
         bib, mat = novo(repo); s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'; s.unit_settings.scale_length = .001
         o = peca(n, f(coluna(bib)), mat); o['direcao_impressao'] = [0., 0., -1.]; o.data.materials.append(mat)
         c = bpy.data.collections.new(n); s.collection.children.link(c); s.collection.objects.unlink(o); c.objects.link(o); c['peca_tipo'] = 'Imprimir'
-        for a in (a for sc in bpy.data.screens for a in sc.areas if a.type == 'VIEW_3D'): a.spaces[0].lens = 50.; a.spaces[0].clip_start = 100.; a.spaces[0].clip_end = 1e6
+        for a in (a for sc in bpy.data.screens for a in sc.areas if a.type == 'VIEW_3D'): a.spaces[0].lens = 50.; a.spaces[0].clip_start = 10.; a.spaces[0].clip_end = 1e6
         t = bpy.data.texts.new('Anexo'); t.use_fake_user = True; t.write(anexo(n))
         d = f'{saida}/pecas/eixo_x'; os.makedirs(d, exist_ok=True)
         for l in bpy.data.libraries: l.filepath = '//../../biblioteca.blend'

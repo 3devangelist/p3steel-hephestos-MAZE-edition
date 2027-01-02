@@ -78,7 +78,7 @@ def grava(f):
     for s in bpy.data.screens:
         for a in s.areas:
             for q in a.spaces:
-                if q.type=='VIEW_3D':q.clip_start=100;q.clip_end=1e6
+                if q.type=='VIEW_3D':q.clip_start=10;q.clip_end=1e6
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=B+f,compress=True,relative_remap=True);bpy.ops.file.make_paths_relative();bpy.ops.wm.save_mainfile(compress=True)
 def nova_peca(nome,f_stl,desl,modelo,material,faz_grupo,ficheiro,anexo):
     bpy.ops.wm.open_mainfile(filepath=B+modelo)
