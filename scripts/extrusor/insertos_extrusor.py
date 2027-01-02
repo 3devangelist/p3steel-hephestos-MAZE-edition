@@ -163,7 +163,7 @@ sv = q.n('GeometryNodeSwitch', input_type='GEOMETRY'); q.K(ou.outputs[0], sv.inp
 q.fecha(); resguardo(o, -1); grava(PE + 'dissed_tampa.blend', 'abertura do hotend com os lados tangentes ao arco do corpo e filetes de 5 mm (modificador "Abertura do hotend"); insertos M3x5,7 na ventoinha e no suporte da turbina; metade do resguardo do hotend.')
 # ------------------------------------------------ conduta do ar
 abre(PE + 'prusa_conduta_ventoinha.blend'); o = bpy.data.objects['Prusa - Conduta da ventoinha']; q = Nos(o, NM); q.solver = 'EXACT'; q.furos(); p = (-13.43, -64.75, 189.572)
-q.mais += [q.prisma(-11.4, -9.2, [(-68.1, 186.8), (-68.1, 192.8), (-63., 192.8), (-59.5, 189.75), (-59.5, 186.8)], 'Porca'), q.cil(p, (1, 0, 0), .02, 6., 2.1, 'Furo antigo')]
+q.mais += [q.prisma(-11.4, -9.2, [(-68.1, 186.8), (-68.1, 192.8), (-62.94, 192.8), (-59.27, 189.69), (-59.27, 186.8)], 'Porca'), q.cil(p, (1, 0, 0), .02, 6., 2.1, 'Furo antigo')]
 q.menos.append(q.cil(p, (1, 0, 0), -.05, 7., q.di, 'Inserto')); IE.append((p, (-1, 0, 0))); q.fecha(); grava(PE + 'prusa_conduta_ventoinha.blend', 'inserto M3x5,7 no lugar da porca; prende com o parafuso de baixo da ventoinha do hotend, agora M3x30.')
 # ------------------------------------------------ traseiras da Bear
 NR = 'Sem rasgo do sensor de filamento'
