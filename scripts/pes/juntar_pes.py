@@ -25,27 +25,22 @@ def pes():
         e=bpy.data.objects.new(f'{c.name} | {sitio}',None);e.instance_type='COLLECTION';e.instance_collection=c;e.location=loc;e.rotation_euler=(0,0,rz);e.empty_display_size=5;raiz.objects.link(e)
     H=math.pi/2
     for s,l in((1,'direita'),(-1,'esquerda')):
-        inst(fr,l,(50.5*s,-211.5,4.4),math.pi);inst(po,'pórtico, '+l,(105*s,-1.5,0),math.pi);inst(po,'lateral, '+l,(118.5*s,100.5,0),H*s)
+        inst(fr,l,(50.5*s,-208.5,4.4),0);inst(po,'pórtico, '+l,(105*s,1.5,0),0);inst(po,'lateral, '+l,(118.5*s,100.5,0),H*s)
     fa,=liga('pecas/pes/fuso_do_rasgo_aparado.blend','collections',['Fuso do rasgo aparado'])
     inst(fa,'esquerda, por fora',(-121.5,100.5,10),0);raiz.objects['Fuso do rasgo aparado | esquerda, por fora'].rotation_euler=(0,H,0)
-    # rotações: a cabeça do parafuso (+Z da peça) fica para -Y (FR), +Y (TR), -X (EX) ou +X (DX)
-    FR,TR,EX,DX=(H,0,0),(-H,0,0),(0,-H,0),(0,H,0)
+    # rotações: o +Z da peça (cabeça do parafuso) fica para -Y (FR) ou -X (EX)
+    FR,EX=(H,0,0),(0,-H,0)
     def dist(peca,pts):
         o_,=liga('biblioteca.blend','objects',[peca]);me=bpy.data.meshes.new('Pés - '+peca);me.from_pydata([p for p,_ in pts],[],[])
         a=me.attributes.new('rot','FLOAT_VECTOR','POINT')
         for d,(_,r) in zip(a.data,pts):d.vector=r
         o=bpy.data.objects.new('Pés - '+peca,me);raiz.objects.link(o);m=o.modifiers.new('Distribuir fixação','NODES');m.node_group=g;m.properties.inputs.Socket_2.value=o_
-    A,P,N,U=[],[],[],[]  # anilhas, M3x12, porcas de freio, fusos
-    for x in(35,66,-35,-66):
-        A.append(((x,-214,13),FR));P.append(((x,-214.5,13),FR));N.append(((x,-208.5,13),FR))
-    for x in(105,-105):
-        A+=[((x,-4,10),FR),((x,2.3,10),TR)];P.append(((x,-4.5,10),FR));N.append(((x,2.8,10),FR));U.append(((x,1.5,10),(H,H,0)))
-    y=100.5
-    A+=[((-116,y,10),DX),((-122.3,y,10),EX)];P.append(((-115.5,y,10),DX));N.append(((-122.8,y,10),DX))
-    A.append(((116,y,10),EX));dist('Parafuso Bossard 3x15',[((114.35,y,10),EX)])
-    dist('Anilha M3',A);dist('Parafuso M3x12',P);dist('Porca de freio M3',N);dist('Fuso do rasgo',U)
+    y=100.5;N=[((x,-206.4,13),FR) for x in(35,66,-35,-66)]+[((x,3.6,10),FR) for x in(105,-105)]+[((-116.4,y,10),(H,0,-H))]
+    dist('Porca de freio M3',N);dist('Parafuso M3x12 abaulado',[((x,-211.5,13),FR) for x in(35,66,-35,-66)])
+    dist('Parafuso M3x10 embeber DIN 7991',[((x,-2.4,10),FR) for x in(105,-105)]+[((-122.4,y,10),EX)])
+    dist('Parafuso Bossard 3x12',[((115.35,y,10),EX)]);dist('Fuso do rasgo',[((x,-1.5,10),(-H,H,0)) for x in(105,-105)])
     t=bpy.data.texts.get('Anexo') or bpy.data.texts.new('Anexo');t.clear()
-    t.write('PÉS EM TPU (2 de janeiro de 2027, nos sítios marcados a verde por Ricardo)\nSeis por máquina, simétricos e sem furos novos: dois à frente (X 35 e 66), dois no pórtico (X 105) e dois atrás, por dentro das laterais (Y 100,5). Peças em pecas/pes/, as mesmas dos dois lados.\nTudo com M3x12, anilha e porca de freio; nos rasgos, com o fuso do rasgo do outro lado (na lateral esquerda o fuso aparado, com o corte para cima, por causa da caixa da MKS). Atrás, à direita, um Bossard 3x15 com anilha prende o pé e a tampa dos 230 V.\nA estrutura sobe 8 mm. O cabo do fim de curso Y passou para o rasgo do meio da lateral esquerda.\n')
+    t.write('PÉS EM TPU (2 de janeiro de 2027, nos sítios marcados a verde por Ricardo)\nSeis por máquina, simétricos e sem furos novos: dois à frente (X 35 e 66), dois no pórtico (X 105, por trás) e dois atrás, por dentro das laterais (Y 100,5). Peças em pecas/pes/, as mesmas dos dois lados.\nPés por dentro das chapas. Por fora só se vêem as cabeças: M3x12 abaulado à frente; fuso do rasgo e M3x10 de embeber nos rasgos (na lateral esquerda o fuso aparado, com o corte para cima, por causa da caixa da MKS). Porcas de freio metidas nos pés. Atrás, à direita, um Bossard 3x12 por dentro prende o pé e a tampa dos 230 V.\nA estrutura sobe 1 mm. O cabo do fim de curso Y passou para o rasgo do meio da lateral esquerda.\n')
     bpy.data.orphans_purge(do_recursive=True);g.use_fake_user=False
     gravar('pes')
 import bmesh
@@ -66,7 +61,7 @@ def tampa():  # o parafuso de trás (Y 100,5) passa a estar em pes.blend
     abrir('tampa_230v');n=0
     for o in('LRS-350 - Bossard 3x10','LRS-350 - Fusos do rasgo','Anet A8 - Bossard 3x10','Anet A8 - Fusos do rasgo'):n+=pontos(o,fora=lambda p:abs(p[1]-100.5)<1)
     if n:
-        bpy.data.texts['Anexo'].write('\n\nPÉS EM TPU (2 de janeiro de 2027)\nO aperto de trás da tampa (Y 100,5, Z 10) está em pes.blend: Bossard 3x15 com anilha, que prende também o pé da lateral direita.\n');gravar('tampa_230v')
+        bpy.data.texts['Anexo'].write('\n\nPÉS EM TPU (2 de janeiro de 2027)\nO aperto de trás da tampa (Y 100,5, Z 10) está em pes.blend: Bossard 3x12, que prende também o pé da lateral direita.\n');gravar('tampa_230v')
 def cabo():  # sai pelo rasgo do meio da lateral esquerda, porque o de trás leva o pé
     f='pecas/fins_de_curso/cabo_fim_de_curso_y';abrir(f)
     s=bpy.data.objects['Cabo do fim de curso Y (lado direito)'].data.splines[0];p=s.bezier_points or s.points
