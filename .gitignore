@@ -12,3 +12,6 @@ Thumbs.db
 copias_de_seguranca/
 __pycache__/
 *.pyc
+
+# Rascunhos, ficam só no PC
+/temp/
