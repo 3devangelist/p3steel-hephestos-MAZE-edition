@@ -21,11 +21,14 @@ def pes():
         return getattr(b,tipo)
     fr,=liga('pecas/pes/pe_frente_tpu.blend','collections',['Pé da frente (TPU)'])
     po,=liga('pecas/pes/pe_rasgo_tpu.blend','collections',['Pé do rasgo (TPU)'])
+    af,=liga('pecas/pes/aperto_pe_frente_pet.blend','collections',['Aperto do pé da frente (PET)'])
+    ar,=liga('pecas/pes/aperto_pe_rasgo_pet.blend','collections',['Aperto do pé do rasgo (PET)'])
     def inst(c,sitio,loc,rz):
         e=bpy.data.objects.new(f'{c.name} | {sitio}',None);e.instance_type='COLLECTION';e.instance_collection=c;e.location=loc;e.rotation_euler=(0,0,rz);e.empty_display_size=5;raiz.objects.link(e)
     H=math.pi/2
     for s,l in((1,'direita'),(-1,'esquerda')):
-        inst(fr,l,(50.5*s,-208.5,4.4),0);inst(po,'pórtico, '+l,(105*s,1.5,0),0);inst(po,'lateral, '+l,(118.5*s,100.5,0),H*s)
+        for a,b in((fr,po),(af,ar)):
+            inst(a,l,(50.5*s,-208.5,4.4),0);inst(b,'pórtico, '+l,(105*s,1.5,0),0);inst(b,'lateral, '+l,(118.5*s,100.5,0),H*s)
     fa,=liga('pecas/pes/fuso_do_rasgo_aparado.blend','collections',['Fuso do rasgo aparado'])
     inst(fa,'esquerda, por fora',(-121.5,100.5,10),0);raiz.objects['Fuso do rasgo aparado | esquerda, por fora'].rotation_euler=(0,H,0)
     # rotações: o +Z da peça (cabeça do parafuso) fica para -Y (FR) ou -X (EX)
@@ -35,12 +38,13 @@ def pes():
         a=me.attributes.new('rot','FLOAT_VECTOR','POINT')
         for d,(_,r) in zip(a.data,pts):d.vector=r
         o=bpy.data.objects.new('Pés - '+peca,me);raiz.objects.link(o);m=o.modifiers.new('Distribuir fixação','NODES');m.node_group=g;m.properties.inputs.Socket_2.value=o_
-    y=100.5;N=[((x,-206.4,13),FR) for x in(35,66,-35,-66)]+[((x,3.6,10),FR) for x in(105,-105)]+[((-116.4,y,10),(H,0,-H))]
-    dist('Porca de freio M3',N);dist('Parafuso M3x12 abaulado',[((x,-211.5,13),FR) for x in(35,66,-35,-66)])
+    TR,DX=(-H,0,0),(0,H,0);y=100.5;e=6.8  # e: face de dentro do PET, a contar da chapa
+    dist('Inserto M3x4 Voron',[((x,-208.5+e,13),TR) for x in(35,66,-35,-66)]+[((x,1.5+e,10),TR) for x in(105,-105)]+[((-118.5+e,y,10),DX)])
+    dist('Parafuso M3x12 abaulado',[((x,-211.5,13),FR) for x in(35,66,-35,-66)])
     dist('Parafuso M3x10 embeber DIN 7991',[((x,-2.4,10),FR) for x in(105,-105)]+[((-122.4,y,10),EX)])
-    dist('Parafuso Bossard 3x12',[((115.35,y,10),EX)]);dist('Fuso do rasgo',[((x,-1.5,10),(-H,H,0)) for x in(105,-105)])
+    dist('Anilha M3',[((118.5-e,y,10),EX)]);dist('Parafuso Bossard 3x20',[((118.5-e-.5-1.15,y,10),EX)]);dist('Fuso do rasgo',[((x,-1.5,10),(-H,H,0)) for x in(105,-105)])
     t=bpy.data.texts.get('Anexo') or bpy.data.texts.new('Anexo');t.clear()
-    t.write('PÉS EM TPU (2 de janeiro de 2027, nos sítios marcados a verde por Ricardo)\nSeis por máquina, simétricos e sem furos novos: dois à frente (X 35 e 66), dois no pórtico (X 105, por trás) e dois atrás, por dentro das laterais (Y 100,5). Peças em pecas/pes/, as mesmas dos dois lados.\nPés por dentro das chapas. Por fora só se vêem as cabeças: M3x12 abaulado à frente; fuso do rasgo e M3x10 de embeber nos rasgos (na lateral esquerda o fuso aparado, com o corte para cima, por causa da caixa da MKS). Porcas de freio metidas nos pés. Atrás, à direita, um Bossard 3x12 por dentro prende o pé e a tampa dos 230 V.\nA estrutura sobe 1 mm. O cabo do fim de curso Y passou para o rasgo do meio da lateral esquerda.\n')
+    t.write('PÉS EM TPU (2 de janeiro de 2027, nos sítios marcados a verde por Ricardo)\nSeis por máquina, simétricos e sem furos novos: dois à frente (X 35 e 66), dois no pórtico (X 105, por trás) e dois atrás, por dentro das laterais (Y 100,5). Peças em pecas/pes/, as mesmas dos dois lados.\nPés por dentro das chapas. Por fora só se vêem as cabeças: M3x12 abaulado à frente; fuso do rasgo e M3x10 de embeber nos rasgos (na lateral esquerda o fuso aparado, com o corte para cima, por causa da caixa da MKS). Por dentro, cada pé é apertado por uma peça em PET com insertos M3x4 Voron. Atrás, à direita, um Bossard 3x20 com anilha prende o pé e a tampa dos 230 V (com a tampa da fonte Anet, usar 3x15: o furo dela é 2,6 mm mais curto).\nA estrutura sobe 1 mm. O cabo do fim de curso Y passou para o rasgo do meio da lateral esquerda.\n')
     bpy.data.orphans_purge(do_recursive=True);g.use_fake_user=False
     gravar('pes')
 import bmesh
